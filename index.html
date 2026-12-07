@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="apple-mobile-web-app-title" content="Vocaciones Arecibo">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Vocaciones Arecibo</title>
 <meta name="description" content="Vicaría de Vocaciones de la Diócesis de Arecibo. Discierne el llamado de Dios a tu vida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -941,6 +946,45 @@ const close=()=>{p.hidden=true;document.body.style.overflow='';last&&last.focus(
 o.addEventListener('click',()=>{last=o;document.body.appendChild(p);p.hidden=false;document.body.style.overflow='hidden';p.querySelector('.pop-x').focus()});
 p.addEventListener('click',e=>{if(e.target===p||e.target.closest('.pop-x'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});}</script>
-<script>{const h=document.getElementById('hdr');let c=false;const f=()=>{const n=scrollY>40;if(n!==c){c=n;h.classList.toggle('compact',n)}};addEventListener('scroll',f,{passive:true});f()}</script>
+<script>{const h=document.getElementById('hdr');let c=false;const f=()=>{const n=scrollY>40&&innerWidth>900;if(n!==c){c=n;h.classList.toggle('compact',n)}};addEventListener('scroll',f,{passive:true});f()}</script>
+<style id="movil">
+/* Versión para celular (iPhone) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:rgba(255,170,1,.18)}
+@media(max-width:900px){
+  header{display:contents}
+  .navbar{position:sticky;top:0;z-index:6;box-shadow:0 1px 0 var(--line),0 6px 14px rgba(0,0,0,.06)}
+  .navbar .wrap{padding:0;position:relative}
+  .navbar .wrap::after{content:"";position:absolute;right:0;top:0;bottom:0;width:34px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}
+  .navbar nav{padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-left));scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .navbar nav::-webkit-scrollbar{display:none}
+  nav a{padding:16px 10px;scroll-snap-align:start}
+  html{scroll-padding-top:64px}
+  #caminos,.mat{scroll-margin-top:64px}
+}
+@media(max-width:600px){
+  .top{padding-block:22px 18px}
+  .brand img{height:76px}
+  .brand b{font-size:31px}
+  .brand small{font-size:17px;margin-top:8px}
+  .crown .langs button{min-height:40px;min-width:48px}
+  .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  p,.sem p,#formacion .note,li{text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+  .sem{padding:22px 18px}
+  .sem dl{grid-template-columns:1fr;gap:2px}
+  .sem dt{margin-top:10px}
+  .sem dt:first-child{margin-top:0}
+  .sem .btns{flex-direction:column;align-items:stretch}
+  .sem .btn,.sem .btns .btn{justify-content:center;text-align:center}
+  .mcom{padding:22px 4px 18px}
+  .mcom .btn{line-height:1.35;height:auto;min-height:44px;padding-top:10px;padding-bottom:10px}
+  .pop{padding:0;align-items:flex-end}
+  .pop-box .where{padding-right:40px}
+  .pop-box{max-height:88dvh;border-radius:14px 14px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom))}
+  .hero .btn{width:100%;max-width:320px;justify-content:center}
+  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
+</style>
+<script>{const nv=document.querySelector('.navbar nav');const c=()=>{const a=nv&&nv.querySelector('a.on');if(!a||nv.scrollWidth<=nv.clientWidth)return;nv.scrollTo({left:a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2,behavior:'smooth'})};addEventListener('hashchange',()=>setTimeout(c,30));addEventListener('load',()=>{c();const e=document.getElementById(location.hash.slice(1));if(e&&e.matches('section[data-view],#vida,#matrimonio,#inicio'))scrollTo(0,0)});setTimeout(c,200)}</script>
 </body>
 </html>
