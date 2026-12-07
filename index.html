@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocaciones Arecibo</title>
+<meta name="description" content="Vicaría de Vocaciones de la Diócesis de Arecibo. Discierne el llamado de Dios a tu vida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Vollkorn:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno y clásico, como diocesisdearecibo.org. IDEA: la misma casa visual de la diócesis.
+   PICTURE: arco de puerta abierta en línea dorada sobre fondo oscuro ("Ven y verás").
+   COLOUR: blanco, negro, dorado #ffaa01 de la diócesis, rojo del escudo como acento mínimo.
+   TYPE: Playfair Display (títulos, en lugar de Catchy Mager), Vollkorn (texto), Open Sans (menú). LAYOUT: una columna centrada. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#000000;--mute:#555555;--line:#dddddd;--gold:#ffaa01;--gold-d:#de8202;--dark:#131313;--soft:#f6f4ef;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Vollkorn,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,44px);text-align:center}h3{font-size:24px}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,20px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.lead{color:var(--mute);font-size:19px;margin:16px auto 0;text-align:center;font-style:italic}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:0;text-decoration:none;font:600 14px/1 "Open Sans",Arial,sans-serif;letter-spacing:.3px;text-transform:uppercase;background:var(--gold);color:#fff;cursor:pointer}
+.btn:hover{background:var(--gold-d)}
+.btn.line{background:none;border:1px solid rgba(255,255,255,.6)}
+.btn.line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--line)}
+.top{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 6px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px;text-align:left}
+.brand img{height:58px;width:auto}
+.brand .mark{width:44px;height:44px;display:grid;place-items:center}
+.brand b{display:block;font:400 21px/1.1 "Playfair Display",serif}
+.brand small{display:block;color:var(--mute);font:italic 15px/1.2 Vollkorn,serif}
+nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;font:600 12px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:12px 8px;white-space:nowrap}
+nav a:hover{color:var(--gold-d)}
+@media(max-width:720px){nav{width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}nav a{flex:none}}
+.top{position:relative}
+.langs{position:absolute;right:0;top:18px;display:flex;border:1px solid var(--gold)}
+.langs button{min-height:38px;padding:0 12px;border:0;background:#fff;color:var(--ink);font:600 12px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.langs button+button{border-left:1px solid var(--gold)}
+.langs button:hover{background:var(--soft)}
+.langs button[aria-pressed=true]{background:var(--gold);color:#fff}
+.langs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.langs{position:static;margin:4px 0 2px}}
+nav a.on{color:var(--gold-d);box-shadow:inset 0 -2px 0 var(--gold)}
+[hidden]{display:none!important}
+@keyframes viewin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.viewin{animation:viewin .5s cubic-bezier(.2,.7,.2,1) both}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img src="escudo.png" alt="Escudo de la Diócesis de Arecibo" onerror="this.replaceWith(document.getElementById('mk').content.cloneNode(true))">
+      <span><b>Vicaría de Vocaciones</b><small>Diócesis de Arecibo</small></span>
+    </a>
+    <template id="mk"><span class="mark" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 1v28M3 10h16" stroke="#ffaa01" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span></template>
+    <div class="langs" id="lang" role="group" aria-label="Idioma / Language / Lingua">
+      <button type="button" data-l="es" lang="es" aria-pressed="true">Español</button>
+      <button type="button" data-l="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-l="it" lang="it" aria-pressed="false">Italiano</button>
+    </div>
+    <nav aria-label="Principal">
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#discernir">Discernimiento</a>
+      <a href="#preseminario">Preseminario</a>
+      <a href="#formacion">Seminario</a>
+      <a href="#matrimonio">Matrimonio</a>
+      <a href="#vida">Vida Consagrada</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<style>
+.hero{background:linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,.6) 55%,rgba(10,10,10,.85) 100%),url(portada.jpg) center 35%/cover no-repeat,var(--dark);color:#fff;text-align:center;padding:clamp(110px,16vw,220px) 0 clamp(64px,9vw,110px);min-height:min(88vh,860px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1{font-size:clamp(54px,10vw,102px);color:var(--gold);text-transform:uppercase;letter-spacing:-.04em;line-height:.98}
+.hero .sub{font-style:italic;font-size:clamp(19px,2.4vw,24px);margin:18px auto 0;color:#fff}
+.hero .lead{color:rgba(255,255,255,.92);max-width:54ch;font-style:normal;font-size:18px;margin-top:22px}
+.arch{width:120px;height:150px;margin:0 auto 28px;display:block}
+.arch path{fill:none;stroke:var(--gold);stroke-width:2}
+.arch .in{stroke:rgba(255,255,255,.45)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.rule{width:min(560px,80%);height:1px;background:rgba(255,255,255,.25);margin:40px auto 0}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1>«Ven y verás»</h1>
+    <p class="sub">Juan 1, 39</p>
+    <p class="lead">Dios tiene un plan para tu vida. La Vicaría de Vocaciones de la Diócesis de Arecibo te acompaña a escucharlo, con calma y sin presiones, ya sea al sacerdocio, a la vida consagrada o al matrimonio.</p>
+    <div class="cta">
+      <a class="btn" href="#contacto">Habla con nosotros</a>
+      <a class="btn line" href="#discernir">Cómo discernir</a>
+    </div>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<style>
+.qs-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);margin-top:48px}
+.qs-grid h3{margin-bottom:12px}
+.qs-grid p{color:var(--mute);text-indent:1.6em;text-align:justify;hyphens:auto}
+.qs-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--gold)}
+.qs-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.qs-list b{display:block;font:400 19px/1.3 "Playfair Display",serif}
+.qs-list span{color:var(--mute);font-size:16px}
+.muni{margin-top:44px;padding:28px;background:var(--soft);text-align:center}
+.muni h3{margin-bottom:10px}
+.muni p{margin:0 auto;color:var(--mute);max-width:70ch}
+.prom{margin:64px auto 0;max-width:860px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 36px;align-items:center;border-top:2px solid var(--gold);padding-top:36px}
+.mono{width:148px;height:148px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.prom .kick{font:600 12.5px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-d);display:block;margin-bottom:6px}
+.prom h3{font-size:clamp(26px,3vw,32px);margin-bottom:12px}
+.prom p{color:var(--mute);margin:0 0 16px}
+.prom .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.qs-grid{grid-template-columns:1fr}.prom{grid-template-columns:1fr;justify-items:center;text-align:center}.prom .acts{justify-content:center}}
+</style>
+<section id="quienes">
+  <div class="wrap">
+    <h2>Quiénes somos</h2>
+    <p class="lead">La Vicaría de Vocaciones es el servicio de la Diócesis de Arecibo dedicado a promover, acompañar y cuidar las vocaciones al sacerdocio y a la vida consagrada.</p>
+    <div class="qs-grid">
+      <div>
+        <h3>Nuestra misión</h3>
+        <p>Por encargo del Obispo de Arecibo, la Vicaría ayuda a los jóvenes a descubrir el llamado que Dios hace a cada uno y acompaña de cerca a quienes sienten la inquietud de entregar su vida como sacerdotes diocesanos o como consagrados.</p>
+        <p>Trabajamos junto a las parroquias, las familias, las escuelas y los movimientos de la diócesis, convencidos de que toda la comunidad cristiana está llamada a orar por las vocaciones y a sembrarlas.</p>
+        <p>Nuestra sede es el Preseminario San Juan de Ávila, en Hatillo, casa donde se reúnen los jóvenes que inician su discernimiento y desde donde se coordina la pastoral vocacional de la diócesis.</p>
+      </div>
+      <ul class="qs-list">
+        <li><b>Acompañamiento personal</b><span>Conversaciones de discernimiento con quien se pregunta por su vocación.</span></li>
+        <li><b>Talleres Vocacionales</b><span>Encuentros de oración, formación y convivencia, primer paso hacia el seminario.</span></li>
+        <li><b>Visitas a parroquias y escuelas</b><span>Charlas, testimonios y encuentros de oración con jóvenes y familias.</span></li>
+        <li><b>Seguimiento de los seminaristas</b><span>Cercanía con los seminaristas de la diócesis durante toda su formación.</span></li>
+        <li><b>Oración por las vocaciones</b><span>Promoción de la oración diocesana y parroquial por los futuros sacerdotes.</span></li>
+      </ul>
+    </div>
+    <div class="muni">
+      <h3>Nuestra diócesis</h3>
+      <p>La Diócesis de Arecibo fue erigida en 1960 y abarca los municipios de Isabela, Quebradillas, Camuy, Hatillo, Arecibo, Barceloneta, Florida, Manatí, Vega Baja, Vega Alta, Lares, Utuado, Ciales, Morovis, Corozal y Orocovis. Su obispo es S.E.R. Mons. Alberto Arturo Figueroa Morales.</p>
+    </div>
+    <div class="prom" id="promotor">
+      <img class="mono" src="promotor.jpg" alt="P. Ernest Cruz Córdoba" width="132" height="132">
+      <div>
+        <span class="kick">Promotor Vocacional</span>
+        <h3>P. Ernest Cruz Córdoba</h3>
+        <p>Como Promotor Vocacional de la diócesis, acompaña a los jóvenes que se preguntan por su vocación y da a conocer la vocación sacerdotal en parroquias, escuelas y grupos juveniles. Puedes escribirle o llamarle con toda confianza.</p>
+        <div class="acts">
+          <a class="btn" href="#contacto">Escríbele</a>
+          <a class="btn" href="tel:+17878175862" style="background:none;color:var(--ink);border:1px solid var(--gold)">787.817.5862</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media(min-width:900px){#preseminario>.wrap>.lead{max-width:none;white-space:nowrap;font-size:clamp(15px,1.6vw,19px)}}
+.santo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:48px}
+.santo figure{margin:0}
+.santo .pic{aspect-ratio:3/4;background:var(--dark);display:grid;place-items:center;overflow:hidden;border-top:3px solid var(--gold)}
+.santo .pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.santo .pic svg{width:46%;height:auto}
+.santo figcaption{font-size:14px;color:var(--mute);font-style:italic;margin-top:8px;text-align:center}
+.santo .kick{font:600 12.5px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-d);display:block;margin-bottom:6px}
+.santo h3{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+.santo p{color:var(--mute);text-indent:1.6em;text-align:justify;hyphens:auto}
+.hitos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 8px}
+.hito{background:var(--dark);color:#fff;padding:20px 22px;border-top:3px solid var(--gold)}
+.hito span{display:block;font:600 12px/1.3 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.hito b{display:block;font:400 clamp(24px,2.6vw,30px)/1.2 "Playfair Display",serif;margin:8px 0 4px}
+.hito small{font-size:15px;color:rgba(255,255,255,.75)}
+.datos{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.datos li{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+.datos li b{font:600 12.5px/1.6 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);min-width:9.5em}
+.hist{margin:72px auto 0;max-width:860px;border-top:2px solid var(--gold);padding-top:32px;text-align:center}
+.hist h3{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.hist p{color:var(--mute);margin:0 auto 14px}
+.aniv{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,28px);margin:18px auto 34px;padding:6px 0 22px;border-bottom:1px solid var(--gold);max-width:820px}
+.aniv b{font:500 clamp(120px,18vw,190px)/.85 "Playfair Display",serif;color:var(--gold);letter-spacing:-.04em}
+.aniv span{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:600 clamp(14px,1.6vw,17px)/1.35 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.aniv span em{font:400 italic clamp(26px,4vw,48px)/1.1 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:4px}
+.aniv span small{font-size:.9em;color:var(--gold-d);margin-top:8px;letter-spacing:.16em}
+.hist .intro{max-width:720px;margin:0 auto}
+.hist .intro p{text-align:justify;text-indent:1.6em;hyphens:auto;max-width:none;margin:0 0 14px}
+.tl{list-style:none;margin:36px 0 0;padding:0 0 0 28px;border-left:2px solid var(--gold);text-align:left}
+.tl li{position:relative;padding:0 0 26px 8px}
+.tl li::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #fff}
+.tl>li>span{font:600 15px/1.4 "Open Sans",Arial,sans-serif;color:var(--ink)}
+.tl p span{font:inherit;color:inherit;text-transform:none;letter-spacing:0}
+.tl p{margin:6px 0 0;color:var(--mute);max-width:none;text-indent:1.6em;text-align:justify;hyphens:auto}
+.hist h4.sep{border-top:1px solid var(--gold);padding-top:36px;margin-top:48px}
+.hist h4{font:400 clamp(21px,2.4vw,25px)/1.3 "Playfair Display",serif;margin:44px 0 16px}
+ul.pr{list-style:none;padding:0;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+ul.pr li{background:var(--soft);border-top:2px solid var(--gold);padding:14px 10px;font-size:16px;line-height:1.35;width:calc(25% - 9px);min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+ul.pr:not(.lic){width:min(1040px,calc(100vw - 40px));margin-left:calc(50% - min(520px,calc(50vw - 20px)))}
+ul.pr li{white-space:nowrap}
+ul.pr.lic{max-width:680px}
+ul.pr.lic li{width:calc(50% - 6px);min-height:84px}
+@media(max-width:760px){ul.pr li{width:calc(50% - 6px)}}
+@media(max-width:600px){ul.pr li{white-space:normal}}
+@media(max-width:460px){ul.pr li,ul.pr.lic li{width:100%;min-height:0}}
+ul.pr.lic li small{display:block;margin-top:4px;color:var(--gold-d);font:600 11.5px/1.5 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;height:240px;padding:0 4px;border-bottom:1px solid var(--ink)}
+.bar{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.bar i{display:block;width:44px;max-width:100%;flex:none}
+.bar.es i{background:var(--gold)}
+.bar i{position:relative}
+.bar .flag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(26px,70%);height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.bar.pr i{background:var(--gold)}
+.bar .n{font:600 14px/1 "Open Sans",Arial,sans-serif;margin-bottom:6px}
+.bar .y{position:absolute;bottom:-24px;font:600 12px/1 "Open Sans",Arial,sans-serif;color:var(--mute)}
+.leg{margin:36px auto 0!important;font-size:15px}
+.leg .k{display:inline-block;width:24px;vertical-align:-3px;margin:0 6px 0 14px}.leg .k svg{display:block;width:24px;height:16px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.small-note{font-size:14px;font-style:italic}
+@media(max-width:560px){.chart{gap:3px;height:200px}.bar .n{font-size:12px}.bar .y{font-size:10px;transform:rotate(-45deg);bottom:-28px}}
+.horario{display:grid;grid-template-columns:minmax(0,1fr);max-width:520px;margin:24px auto 0;gap:16px;text-align:center}
+.fem{max-width:620px;margin:32px auto 0;background:var(--soft);border-top:3px solid var(--gold);padding:22px 26px;text-align:center}
+.fem b.up{text-transform:uppercase;letter-spacing:.03em}
+.fem .sched{display:block}
+.fem .lugar{display:block;margin-top:8px;color:var(--mute);font-size:16.5px}
+.fem .lugar a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.fem .maplink{display:inline-block;margin-top:10px;font:600 12.5px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-d);text-decoration:none;padding:6px 0}
+.fem b{display:block;font:400 clamp(22px,2.4vw,26px)/1.3 "Playfair Display",serif;margin-bottom:6px}
+.fem span{color:var(--mute);font-size:16.5px}
+.horario div{background:var(--soft);padding:18px 20px}
+.horario b{display:block;font:400 20px/1.3 "Playfair Display",serif;margin-bottom:4px}
+.horario b.up{text-transform:uppercase;letter-spacing:.03em}
+.horario .lugar{display:block;margin-top:8px}
+.horario .lugar a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.horario .maplink{display:inline-block;margin-top:10px;font:600 12.5px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-d);text-decoration:none;padding:6px 0}
+.horario .edad{display:block;font-size:13.5px;color:var(--mute);font-style:italic;margin:-2px 0 6px}
+.horario span{color:var(--mute);font-size:16px}
+@media(max-width:760px){.santo{grid-template-columns:1fr}.santo figure{max-width:280px;margin:0 auto}.hitos,.horario{grid-template-columns:1fr}}
+</style>
+<section id="preseminario">
+  <div class="wrap">
+    <h2>Preseminario San Juan de Ávila</h2>
+    <p class="lead">Casa de discernimiento de la Diócesis de Arecibo para los jóvenes que se preguntan si Dios los llama al sacerdocio.</p>
+    <div class="santo">
+      <figure>
+        <div class="pic"><img src="san-juan-de-avila.jpg" alt="San Juan de Ávila" onerror="this.replaceWith(document.getElementById('cruz-santo').content.cloneNode(true))"></div>
+        <template id="cruz-santo"><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4v72M10 26h40" stroke="#ffaa01" stroke-width="4" fill="none" stroke-linecap="round"/></svg></template>
+        <figcaption>San Juan de Ávila, presbítero y Doctor de la Iglesia<br><small>Retrato atribuido a El Greco</small></figcaption>
+      </figure>
+      <div>
+        <span class="kick">Nuestro patrono</span>
+        <h3>San Juan de Ávila</h3>
+        <p>Sacerdote diocesano español, nacido hacia 1499 o 1500 en Almodóvar del Campo y fallecido el 10 de mayo de 1569 en Montilla. Conocido como el «Maestro Ávila», fue un gran predicador y director de almas en Andalucía, fundó colegios y una universidad, y su enseñanza sobre la formación de los sacerdotes influyó en el Concilio de Trento.</p>
+        <p>Fue consejero de santos como Teresa de Jesús, Juan de Dios y Francisco de Borja. Por su vida entregada al ministerio y su amor a la Eucaristía, es modelo para todo sacerdote diocesano y para quienes se preparan para serlo.</p>
+        <div class="hitos">
+          <div class="hito"><span>Beatificación</span><b>4 de abril de 1894</b><small>Papa León XIII</small></div>
+          <div class="hito"><span>Canonización</span><b>31 de mayo de 1970</b><small>Papa San Pablo VI</small></div>
+        </div>
+        <ul class="datos">
+          <li><b>Fiesta</b>10 de mayo</li>
+          <li><b>Doctor de la Iglesia</b>7 de octubre de 2012, por el Papa Benedicto XVI; primer sacerdote diocesano con este título</li>
+          <li><b>Patrono</b>Del clero secular español desde 1946</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hist" id="historia-preseminario">
+      <h3>Historia del Preseminario</h3>
+      <div class="aniv"><b>10</b><span><em>años del Preseminario</em><small>2015 – 2025</small></span></div>
+      <div class="intro"><p>El 19 de diciembre de 2015 se bendijeron las instalaciones de nuestro preseminario diocesano y comenzó la obra vocacional diocesana bajo el patronato de San José. Durante el episcopado de Mons. Daniel Fernández Torres, el Preseminario San José se convirtió en un espacio diocesano de discernimiento con el fin de comenzar una cultura vocacional sacerdotal. <span>Fruto de estos 10 años, nuestra diócesis ha sido bendecida con 7 sacerdotes y, al cumplirse el aniversario, contaba con 13 seminaristas.</span></p></div>
+      <ol class="tl">
+        <li><span>Antes de 2015</span><p>Antes de ser elegidas como preseminario, estas instalaciones eran la casa de las Hermanas de la Caridad del Sagrado Corazón de Jesús (Hermanas Corazonistas). Con el tiempo, la casa se fue transformando en lo que hoy es el Preseminario de la Diócesis de Arecibo.</p></li>
+        <li><span>2012 – 2022</span><p>Formación en España. Durante esos años, nuestra diócesis tuvo un tiempo de formación en el Seminario Mayor Diocesano San José, y los seminaristas realizaban su formación académica en la Universidad de Navarra (UNAV). Fruto de ese tiempo han sido ordenados 7 sacerdotes. <span>Además, las casas de formación en Villava y Pamplona acogieron a sacerdotes que realizaron licenciaturas como parte de su formación permanente. Dos sacerdotes formados en el antiguo Seminario Regina Cleri de la Diócesis de Ponce realizaron licenciaturas en Derecho Canónico y Dogmática en España.</span></p></li>
+        <li><span>2015</span><p>El Preseminario fue bendecido por Mons. Daniel Fernández Torres con el nombre de «Preseminario San José». Comenzó como el lugar donde se ofrecían los Talleres Vocacionales, para luego iniciar la formación en el Seminario Mayor Diocesano San José en Navarra, España.</p></li>
+        <li><span>Agosto de 2022</span><p>El Preseminario pasó a llamarse «Preseminario San Juan de Ávila».</p></li>
+        <li><span>Hoy</span><p>El Preseminario sirve como lugar de encuentro para los Talleres Vocacionales masculinos y los encuentros vocacionales femeninos. También es la casa formativa diocesana de los seminaristas.</p></li>
+      </ol>
+      <h4>Sacerdotes que hicieron su formación en España</h4>
+      <ul class="pr"><li>P. Diego F. de la Texera Rojas</li><li>P. Josué E. Colón Claudio</li><li>P. Ernest Cruz Córdoba</li><li>P. Héctor I. Flores González</li><li>P. Roberto C. Gerena López</li><li>P. Miguel A. Rodríguez Soto</li><li>P. Jhan C. Soto González</li></ul>
+      <h4 class="sep">Sacerdotes que hicieron licenciaturas en España</h4>
+      <ul class="pr lic"><li>P. Ramón Olivencia Vélez<small>Licenciatura en Derecho Canónico</small></li><li>P. Gabriel Alonso Sánchez<small>Licenciatura en Dogmática</small></li><li>P. Jorge Y. Morales Rivera<small>Licenciatura en Derecho Canónico</small></li><li>P. Jhan C. Soto González<small>Licenciatura en Derecho Canónico</small></li></ul>
+      <h4 class="sep">Estadística Vocacional</h4>
+      <div class="chart" role="img" aria-label="Seminaristas por año formativo, de 2015 a 2026"><div class="bar es"><span class="n">5</span><i style="height:27.3%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2015</span></div><div class="bar es"><span class="n">7</span><i style="height:38.3%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2016</span></div><div class="bar es"><span class="n">8</span><i style="height:43.7%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2017</span></div><div class="bar es"><span class="n">6</span><i style="height:32.8%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2018</span></div><div class="bar es"><span class="n">7</span><i style="height:38.3%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2019</span></div><div class="bar es"><span class="n">10</span><i style="height:54.7%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2020</span></div><div class="bar es"><span class="n">3</span><i style="height:16.4%"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></i><span class="y">2021</span></div><div class="bar pr"><span class="n">5</span><i style="height:27.3%"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></i><span class="y">2022</span></div><div class="bar pr"><span class="n">8</span><i style="height:43.7%"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></i><span class="y">2023</span></div><div class="bar pr"><span class="n">10</span><i style="height:54.7%"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></i><span class="y">2024</span></div><div class="bar pr"><span class="n">13</span><i style="height:71.1%"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></i><span class="y">2025</span></div><div class="bar pr"><span class="n">15</span><i style="height:82.0%"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></i><span class="y">2026</span></div></div>
+      <p class="leg"><span class="k"><svg class="flag" viewBox="0 0 30 20" aria-label="España"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></span>Formación en España <span class="k"><svg class="flag" viewBox="0 0 30 20" aria-label="Puerto Rico"><rect width="30" height="20" fill="#ed0000"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0L17.3 10L0 20Z" fill="#0050f0"/><path d="M5.8 7.2l.66 2.03h2.14l-1.73 1.26.66 2.03-1.73-1.26-1.73 1.26.66-2.03-1.73-1.26h2.14z" fill="#fff"/></svg></span>Formación en Puerto Rico</p>
+      <p class="small-note">El número indica la cantidad de seminaristas en ese año formativo.</p>
+      <div class="horario">
+        <div><b class="up">Encuentro para varones</b><small class="edad">(de 14 años en adelante)</small><span>Cuarto sábado de cada mes, de 8:00 a. m. a 12:00 p. m.</span><span class="lugar">Lugar: <a href="https://maps.app.goo.gl/ymFr7YUEqfNXxeRN7">Colegio Nuestra Señora del Carmen, Hatillo</a></span><a class="maplink" href="https://maps.app.goo.gl/ymFr7YUEqfNXxeRN7">Ver ubicación en el mapa →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px 48px;margin-top:52px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mute);margin:0}
+.steps div{border-top:2px solid var(--gold);padding-top:18px}
+</style>
+<section id="discernir">
+  <div class="wrap">
+    <h2>Cómo discernir</h2>
+    <p class="lead">Discernir es aprender a reconocer la voz de Dios. No se hace solo ni de prisa.</p>
+    <div class="steps">
+      <div><h3>Ora cada día</h3><p>Dedica un tiempo fijo al silencio, a la Palabra y, si puedes, a la Liturgia de las Horas o a la adoración eucarística.</p></div>
+      <div><h3>Vive los sacramentos</h3><p>La Misa dominical y la confesión frecuente ordenan el corazón y te disponen a escuchar.</p></div>
+      <div><h3>Busca un guía</h3><p>Un sacerdote o director espiritual te ayuda a leer lo que vas sintiendo y a no caminar a ciegas.</p></div>
+      <div><h3>Da un paso concreto</h3><p>Escríbenos, participa en un retiro vocacional o visita el seminario. Preguntar no te compromete.</p></div>
+    </div>
+
+<style>
+.paths{margin-top:44px;border-top:1px solid var(--line)}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 48px;padding:30px 0;border-bottom:1px solid var(--line)}
+.path p{margin:0;color:var(--mute)}
+.path a{color:var(--gold-d);font:600 13px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;text-decoration:none;display:inline-block;margin-top:14px}
+.path a.btn.pbtn{color:#fff;font:600 13px/1 "Open Sans",Arial,sans-serif;margin:16px 0 4px;display:inline-flex}
+@media(max-width:640px){.path{grid-template-columns:1fr}}
+#caminos{margin-top:clamp(56px,8vw,96px);scroll-margin-top:120px}
+</style>
+<div id="caminos">
+    <h2>Caminos de vocación</h2>
+    <p class="lead">Todos estamos llamados a la santidad. Cada vocación es una forma concreta de amar.</p>
+    <div class="paths">
+      <div class="path"><h3>Sacerdocio diocesano</h3><div><p>El sacerdote diocesano sirve al pueblo de Dios en una diócesis concreta, junto a su obispo: celebra los sacramentos, predica la Palabra y acompaña a las familias de nuestras parroquias del norte de Puerto Rico.</p><a href="#formacion">Conoce el seminario →</a></div></div>
+      <div class="path"><h3>Vida Consagrada</h3><div><p>Religiosos y religiosas entregan su vida a Dios mediante los votos de pobreza, castidad y obediencia, en comunidades de vida activa o contemplativa. Te ayudamos a conocer las comunidades presentes en la diócesis.</p><a href="#contacto">Pide orientación →</a></div></div>
+      <div class="path"><h3>Matrimonio y vida laical</h3><div><p>El matrimonio es también una vocación: un camino de santidad en la familia. Discernir bien es igualmente importante para quien se siente llamado a formar un hogar.</p><a href="#contacto">Escríbenos →</a></div></div>
+    </div>
+</div>
+  </div>
+</section>
+
+<style>
+#oracion{background:var(--dark);color:#fff;text-align:center}
+#oracion h2{color:var(--gold);text-transform:uppercase;letter-spacing:-.03em}
+.prayer{font:italic clamp(20px,2.5vw,25px)/1.55 Vollkorn,Georgia,serif;max-width:40ch;margin:32px auto 0}
+.prayer p{max-width:none}
+.amen{color:var(--gold)}
+</style>
+<section id="oracion">
+  <div class="wrap">
+    <h2>Oración por las vocaciones</h2>
+    <div class="prayer">
+      <p>Señor Jesús, Buen Pastor,<br>que llamaste a tus apóstoles a orillas del mar,<br>llama hoy a jóvenes de nuestra Diócesis de Arecibo<br>a seguirte como sacerdotes, consagrados y esposos fieles.</p>
+      <p>Dales un corazón valiente para escuchar<br>y generoso para responder.<br>Por intercesión de San Felipe Apóstol<br>y de la Virgen María, Madre de la Divina Providencia.</p>
+      <p class="amen">Amén.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#formacion{background:var(--soft)}
+.stages{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stages li{padding:22px 22px 0 0;border-top:2px solid var(--line);position:relative}
+.stages li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.stages b{display:block;font:400 23px/1.2 "Playfair Display",serif;margin-bottom:6px}
+.stages span{color:var(--mute);font-size:16px}
+.note{margin:40px auto 0;color:var(--mute);font-size:16px;text-align:center}
+#formacion .note{max-width:none;width:100%;text-align:justify;text-indent:1.6em;hyphens:auto}
+@media(max-width:900px){.stages{grid-template-columns:1fr;gap:28px;border-left:2px solid var(--line);padding-left:22px}.stages li{border-top:0;padding:0}.stages li::before{left:-29px;top:8px}}
+</style>
+<section id="formacion">
+  <div class="wrap">
+    <h2>El camino al sacerdocio</h2>
+    <p class="lead">Los seminaristas de la Diócesis de Arecibo se forman en el Seminario Propedéutico Interdiocesano San Pablo VI, en Naranjito, y en el Seminario Mayor Interdiocesano María, Madre de la Divina Providencia, en Ponce, según las etapas que propone la Iglesia.</p>
+    <ol class="stages">
+      <li><b>Talleres Vocacionales</b><span>El primer paso para discernir la vocación: encuentros de oración, formación y convivencia para conocer el llamado de Dios.</span></li>
+      <li><b>Propedéutica</b><span>Un año de base: oración, vida comunitaria y conocimiento de uno mismo.</span></li>
+      <li><b>Discipular</b><span>Estudios de filosofía y crecimiento como discípulo de Cristo.</span></li>
+      <li><b>Configuradora</b><span>Estudios de teología; el seminarista se configura con Cristo Pastor.</span></li>
+      <li><b>Pastoral</b><span>Servicio en parroquia, ordenación diaconal y, luego, sacerdotal.</span></li>
+    </ol>
+    <p class="note">Requisitos generales para iniciar el proceso: ser varón católico, bautizado y confirmado, con al menos la escuela superior terminada y una vida de fe activa en su parroquia. Cada caso se conversa personalmente con el vicario.</p>
+
+<style>
+.sems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:64px;align-items:stretch}
+#formacion .wrap{max-width:1280px}
+@media(max-width:1000px){.sem{padding:22px}.sem h3{font-size:21px;line-height:1.3}.sem p,.sem ul{font-size:15.5px}}
+@media(max-width:700px){.sems{grid-template-columns:1fr}}
+.sem{background:#fff;border-top:3px solid var(--gold);padding:clamp(24px,3.5vw,40px)}
+.sem .where{font:600 12px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--gold-d);display:block;margin-bottom:12px}
+.sem h3{font-size:clamp(23px,2.3vw,28px);line-height:1.28;letter-spacing:0;margin-bottom:20px;text-wrap:balance}
+.sem{container-type:inline-size}
+.sem h3 .kick{display:block;font:600 13px/1.3 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);white-space:nowrap;margin-bottom:8px}
+.sem h3 .kick.wrap{white-space:normal}
+.sem p{color:var(--mute);margin:0 0 16px;text-indent:1.6em;text-align:justify;hyphens:auto}
+.sem dl{margin:20px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;border-top:1px solid var(--line);padding-top:18px}
+.sem dt{font:600 12px/1.6 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.sem dd{margin:0;color:var(--mute);font-size:16px;overflow-wrap:anywhere}
+.sem dd a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.sem ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.sem li{margin-bottom:6px}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.soc a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border:1px solid var(--line);text-decoration:none;font:600 13px/1 "Open Sans",Arial,sans-serif;color:var(--ink)}
+.soc a:hover{border-color:var(--gold)}
+.soc img{width:30px;height:30px;display:block}
+.soc .ig img{border-radius:22%}
+.soc .fb img{border-radius:4px}
+.doch{display:block;margin:30px 0 4px;padding-top:22px;border-top:2px solid var(--gold);font:600 12.5px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.schools{margin-top:72px}
+.sacmat{margin-top:72px}
+.sacmat .docs{background:#fff;padding:0 24px}
+.schools>h2{margin-bottom:0}
+.sems.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+.sem h3 .kick.free{white-space:normal}
+.sem .btn{margin-top:20px}
+.sem ol.ratio{list-style:none;counter-reset:r;margin:12px 0 0;padding:0}
+.sem ol.ratio li{counter-increment:r;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);color:var(--mute);margin:0}
+.sem ol.ratio li::before{content:counter(r);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px/1 "Open Sans",Arial,sans-serif}
+.sem ol.ratio small{display:block;margin-top:4px;font:600 11.5px/1.4 "Open Sans",Arial,sans-serif;letter-spacing:.04em;color:var(--gold-d)}
+.sem .ratio-open{margin-top:24px;height:auto;min-height:46px;padding:12px 22px;line-height:1.3;text-align:left}
+.pop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:popf .2s ease}
+.pop[hidden]{display:none}
+.pop-box{position:relative;background:#fff;border-top:3px solid var(--gold);max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:clamp(24px,4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pop-box h3{font-size:clamp(22px,2.4vw,27px);line-height:1.25;margin:0 40px 8px 0}
+.pop-box .where{font:600 12px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--gold-d);display:block;margin-bottom:10px}
+.pop-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--ink)}
+.pop-x:hover{color:var(--gold-d)}
+@keyframes popf{from{opacity:0}to{opacity:1}}
+.pop ol.ratio{list-style:none;counter-reset:r;margin:12px 0 0;padding:0}
+.pop ol.ratio li{counter-increment:r;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);color:var(--mute);margin:0}
+.pop ol.ratio li::before{content:counter(r);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px/1 "Open Sans",Arial,sans-serif}
+.pop ol.ratio small{display:block;margin-top:4px;font:600 11.5px/1.4 "Open Sans",Arial,sans-serif;letter-spacing:.04em;color:var(--gold-d)}
+.sem .btns{display:flex;flex-wrap:wrap;gap:0 12px}
+@media(max-width:700px){.sems.two{grid-template-columns:1fr}}
+.sem .docl{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.docl li{border-bottom:1px solid var(--line);margin:0}
+.docl a{display:block;padding:14px 0;text-decoration:none;color:var(--ink)}
+.docl a b{display:block;font:400 19px/1.25 "Playfair Display",serif}
+.docl a span{font-size:14.5px;color:var(--mute)}
+.docl a:hover b{color:var(--gold-d)}
+.sems.stack{grid-template-columns:1fr;gap:40px}
+.sems.stack .sem{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sems.stack .sem:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sems.stack .sem:nth-child(even) .sem-photo{order:2}
+.sem-photo{margin:0;aspect-ratio:4/3;background:var(--soft);border:1.5px dashed #cfc6b0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sem-photo span{font:600 12px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.sem-photo img{width:100%;height:auto;display:block}
+.sem-photo:has(img){border:0;aspect-ratio:auto;background:none}
+.sems.stack .sem h3 .kick{white-space:normal}
+@media(max-width:800px){.sems.stack .sem,.sems.stack .sem:nth-child(even){grid-template-columns:1fr}.sems.stack .sem:nth-child(even) .sem-photo{order:0}.sem-photo{position:static}}
+</style>
+    <div class="sems stack">
+      <article class="sem" id="dicasterio">
+        <figure class="sem-photo"><img src="dicasterio.jpg" alt="Dicasterio para el Clero"></figure>
+        <div class="sem-body">
+        <span class="where">Santa Sede · Ciudad del Vaticano</span>
+        <h3><span class="kick">Dicasterio</span>para el Clero</h3>
+        <p>Es el organismo de la Curia Romana que acompaña, en nombre del Papa, todo lo relacionado con los sacerdotes y diáconos diocesanos: su vida, su ministerio y su formación.</p>
+        <p>Ayuda a los obispos en la pastoral vocacional y en la buena marcha de los seminarios, y aprueba la erección de los seminarios interdiocesanos, como los de Puerto Rico. Sus documentos orientan la formación que reciben nuestros seminaristas.</p>
+        <div class="btns"><a class="btn" href="https://www.vatican.va/content/romancuria/es/dicasteri/dicastero-clero/profilo.html">Visitar vatican.va</a><a class="btn" href="https://www.clerus.va/es.html">Visitar clerus.va</a></div>
+        <span class="doch">Documentos sobre la formación sacerdotal</span>
+        <ul class="docl">
+          <li><a href="https://www.vatican.va/content/john-paul-ii/es/apost_exhortations/documents/hf_jp-ii_exh_25031992_pastores-dabo-vobis.html"><b>Pastores Dabo Vobis <i style="font-size:.85em">(Os daré pastores)</i></b><span>San Juan Pablo II · 25 de marzo de 1992</span></a></li>
+          <li><a href="https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_cclergy_doc_20161208_ratio-fundamentalis-institutionis-sacerdotalis_sp.pdf"><b>Ratio Fundamentalis Institutionis Sacerdotalis <i style="font-size:.85em">(Plan Fundamental de la Formación Sacerdotal)</i></b><span>El Don de la Vocación Presbiteral · 8 de diciembre de 2016 (PDF)</span></a></li>
+        </ul>
+        <span class="doch">Palabras del Santo Padre a los futuros sacerdotes</span>
+        <ul class="docl">
+          <li><a href="https://www.vatican.va/content/leo-xiv/es/letters/2025/documents/20250917-lettera-seminario-trujillo.html"><b>Carta de León XIV al Seminario Mayor «San Carlos y San Marcelo» de Trujillo</b><span>Con ocasión de los 400 años de su fundación · 4 de noviembre de 2025</span></a></li>
+        </ul>
+      </div>
+      </article>
+      <article class="sem" id="propedeutico">
+        <figure class="sem-photo"><img src="pablo-vi.jpg" alt="San Pablo VI"></figure>
+        <div class="sem-body">
+        <span class="where">Naranjito, Puerto Rico</span>
+        <h3><span class="kick">Seminario Propedéutico Interdiocesano</span>San Pablo VI</h3>
+        <p>Es la primera casa del seminarista después de los Talleres Vocacionales. Aquí comienza la etapa propedéutica, un tiempo para echar raíces: aprender a orar, a vivir en comunidad y a conocerse a sí mismo antes de iniciar los estudios eclesiásticos.</p>
+        <p>Lo comparten jóvenes de varias diócesis de Puerto Rico, lo que ayuda a vivir desde el principio la comunión de la Iglesia en la isla.</p>
+        <ul>
+          <li>Vida de oración diaria: Misa, Liturgia de las Horas y adoración.</li>
+          <li>Acompañamiento espiritual y formación humana.</li>
+          <li>Introducción a la Sagrada Escritura y al Catecismo.</li>
+          <li>Vida comunitaria, trabajo y servicio pastoral sencillo.</li>
+        </ul>
+        <dl>
+          <dt>Etapa</dt><dd>Propedéutica</dd>
+          <dt>Duración</dt><dd>Generalmente un año</dd>
+          <dt>Patrono</dt><dd>San Pablo VI</dd>
+        </dl>
+        <button type="button" class="btn ratio-open" aria-haspopup="dialog" aria-controls="ratio-pop">La etapa propedéutica según la Ratio Fundamentalis</button>
+        <div class="pop" id="ratio-pop" role="dialog" aria-modal="true" aria-labelledby="ratio-pop-t" hidden>
+          <div class="pop-box">
+            <button type="button" class="pop-x" aria-label="Cerrar">×</button>
+            <span class="where">Ratio Fundamentalis Institutionis Sacerdotalis · nn. 59–60</span>
+            <h3 id="ratio-pop-t">La Etapa Propedéutica según la Ratio Fundamentalis</h3>
+        
+        <ol class="ratio">
+          <li>Una etapa necesaria y con identidad propia: un tiempo de discernimiento para decidir si continuar hacia el sacerdocio o emprender otro camino de vida.<small>n. 59</small></li>
+          <li>Sentar una base sólida para la vida espiritual: oración, vida sacramental, Liturgia de las Horas, familiaridad con la Palabra de Dios y tiempos de silencio.<small>n. 59</small></li>
+          <li>Crecer en el conocimiento de sí mismo, como fundamento de la maduración humana y personal.<small>n. 59</small></li>
+          <li>Un primer acercamiento a la doctrina de la fe a través del Catecismo de la Iglesia Católica, distinto de los estudios filosóficos.<small>n. 59</small></li>
+          <li>Vivir el discernimiento vocacional dentro de la vida comunitaria.<small>n. 60</small></li>
+          <li>Fortalecer la comunión con el obispo, el presbiterio y la Iglesia diocesana.<small>n. 60</small></li>
+          <li>Realizarse, en lo posible, separada del Seminario Mayor y con formadores propios; su duración es normalmente de uno a dos años.<small>nn. 59–60</small></li>
+        </ol>
+          </div>
+        </div>
+      </div>
+      </article>
+      <article class="sem" id="mayor">
+        <figure class="sem-photo"><img src="madre-divina-providencia.jpg" alt="María, Madre de la Divina Providencia"></figure>
+        <div class="sem-body">
+        <span class="where">Ponce, Puerto Rico</span>
+        <h3><span class="kick">Seminario Mayor Interdiocesano</span>María, Madre de la Divina Providencia</h3>
+        <p>Al terminar el propedéutico, el seminarista continúa su formación en el Seminario Mayor. Allí vive las etapas discipular y configuradora, que integran los estudios de filosofía y teología con la formación humana, espiritual y pastoral.</p>
+        <p>Lleva el nombre de la Patrona de Puerto Rico, bajo cuyo amparo se forman los futuros sacerdotes de las diócesis de la isla.</p>
+        <ul>
+          <li>Estudios de filosofía (etapa discipular).</li>
+          <li>Estudios de teología (etapa configuradora).</li>
+          <li>Experiencias pastorales en parroquias y en la diócesis de origen.</li>
+          <li>Ministerios de lector y acólito, y preparación para el diaconado.</li>
+        </ul>
+        <dl>
+          <dt>Etapas</dt><dd>Discipular y configuradora</dd>
+          <dt>Duración</dt><dd>Alrededor de seis años</dd>
+          <dt>Patrona</dt><dd>María, Madre de la Divina Providencia</dd>
+        </dl>
+        <div class="soc" aria-label="Redes sociales del Seminario Mayor">
+          <a class="fb" href="https://www.facebook.com/smimmdp.pr"><img src="facebook.png" alt="" width="30" height="30">Facebook · @smimmdp.pr</a>
+          <a class="ig" href="https://www.instagram.com/smimmdp.pr"><img src="instagram.png" alt="" width="30" height="30">Instagram · @smimmdp.pr</a>
+        </div>
+      </div>
+      </article>
+    </div>
+    <div class="schools" id="teologia">
+      <h2>Escuelas de Teología</h2>
+      <p class="lead">Los estudios teológicos de nuestros seminaristas, y de laicos y religiosos que desean profundizar en la fe, se realizan en la Pontificia Universidad Católica de Puerto Rico.</p>
+      <div class="sems two">
+        <article class="sem">
+          <span class="where">Ponce, Puerto Rico</span>
+          <h3><span class="kick free">Escuela de Teología</span>PUCPR · Recinto de Ponce</h3>
+          <p>Es la unidad académica graduada de teología de la Pontificia Universidad Católica de Puerto Rico, adscrita al Colegio de Artes y Humanidades. Sus estatutos fueron aprobados en febrero de 2021 y hoy acoge la formación teológica de los candidatos al sacerdocio.</p>
+          <p>Ofrece la Maestría en Divinidad, abierta también a religiosos, religiosas y laicos con las credenciales académicas requeridas. Está afiliada a la Facultad de Teología de la Pontificia Universidad Javeriana, afiliación aprobada por el Dicasterio para la Cultura y la Educación.</p>
+          <dl>
+            <dt>Programa</dt><dd>Maestría en Divinidad</dd>
+            <dt>Afiliación</dt><dd>Facultad de Teología, Pontificia Universidad Javeriana</dd>
+            <dt>Director</dt><dd>Dr. Luis O. Jiménez, SJ · ext. 1681</dd>
+            <dt>Secretaría</dt><dd>Marilyn Medina González · ext. 1680 · <a href="mailto:mmedina@pucpr.edu">mmedina@pucpr.edu</a></dd>
+            <dt>Teléfono</dt><dd><a href="tel:+17878412000">(787) 841-2000</a></dd>
+            <dt>Correo</dt><dd><a href="mailto:escuelateologia@pucpr.edu">escuelateologia@pucpr.edu</a></dd>
+            <dt>Dirección</dt><dd>2250 Blvd. Luis A. Ferré, Suite 522, Ponce, P.R. 00717-0655</dd>
+          </dl>
+          <a class="btn" href="https://colegios.pucpr.edu/artes-y-humanidades/escuela-de-teologia/">Visitar la Escuela de Teología</a>
+        </article>
+        <article class="sem">
+          <span class="where">Bayamón, Puerto Rico</span>
+          <h3><span class="kick free">Escuela Graduada de Teología y Ministerio (EGTM)</span>PUCPR · Recinto Metro</h3>
+          <p>La antigua Universidad Central de Bayamón, fundada por la Orden de Predicadores (dominicos), se integra a la Pontificia Universidad Católica de Puerto Rico como su recinto metropolitano, tras un proceso de transición iniciado en 2025.</p>
+          <p>Su Escuela Graduada de Teología y Ministerio ofrece maestrías en teología y estudios bíblicos. La Maestría en Divinidad permite, además, una doble titulación con el Bachillerato Canónico en Sagrada Teología (STB) de la Pontificia Universidad Santo Tomás de Aquino (Angelicum) en Roma, para quienes cumplan con 30 créditos en filosofía.</p>
+          <dl>
+            <dt>Programas</dt><dd>Maestría en Divinidad · Maestría en Artes en Teología Pastoral · Maestría en Artes en Estudios Bíblicos</dd>
+            <dt>Acreditación</dt><dd>Association of Theological Schools (ATS) en EE. UU. y Canadá</dd>
+            <dt>Vínculo académico</dt><dd>Facultad de Teología, Pontificia Universidad Santo Tomás de Aquino (Angelicum), Roma: doble titulación con el STB</dd>
+            <dt>Teléfono</dt><dd><a href="tel:+17877863030">(787) 786-3030</a>, ext. 2227 y 2031</dd>
+            <dt>Correo</dt><dd><a href="mailto:nororodriguez@ucb.edu.pr">nororodriguez@ucb.edu.pr</a></dd>
+            <dt>Dirección</dt><dd>P.O. Box 1725, Bayamón, P.R. 00960-1725</dd>
+          </dl>
+          <a class="btn" href="https://ucb.edu.pr/escuela-graduada-de-teologia-y-ministerio-egtm/">Visitar la EGTM</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#preguntas{border-top:1px solid var(--line)}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 48px;margin-top:48px;text-align:center}
+.aud p{color:var(--mute);margin:10px auto 0}
+</style>
+<section id="apoyo">
+  <div class="wrap">
+    <h2>Todos sembramos vocaciones</h2>
+    <div class="aud">
+      <div><h3>Padres</h3><p>Hablen en casa de la vocación como un regalo. Su apertura y su oración son el primer seminario de un hijo o una hija.</p></div>
+      <div><h3>Parroquias</h3><p>Oren por las vocaciones en la oración de los fieles, inviten a los jóvenes a servir en el altar y organicen una hora santa mensual.</p></div>
+      <div><h3>Escuelas y grupos juveniles</h3><p>Invítennos a compartir con sus estudiantes. Llevamos charlas, testimonios y encuentros de oración.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{margin:40px auto 0;border-top:1px solid var(--line);max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;font-weight:600;position:relative;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;font-weight:400;color:var(--gold-d)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 22px}
+</style>
+<section id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Cómo sé si Dios me está llamando?</summary><p>Suele empezar como una inquietud que vuelve una y otra vez, un deseo de entregarte o una pregunta que otros te hacen. No hace falta tener certeza para empezar: basta con estar dispuesto a preguntar.</p></details>
+      <details><summary>¿Hablar con el vicario me compromete a entrar al seminario?</summary><p>No. La conversación es confidencial y sirve para acompañarte. Muchos jóvenes descubren en este proceso que su vocación es el matrimonio, y eso también es un buen fruto.</p></details>
+      <details><summary>¿Qué edad hay que tener?</summary><p>Lo habitual es haber terminado la escuela superior. También recibimos a hombres con estudios universitarios o experiencia profesional. Escríbenos y lo conversamos.</p></details>
+      <details><summary>¿Cuánto dura la formación?</summary><p>Alrededor de ocho años, sumando la etapa propedéutica, los estudios de filosofía y teología y la etapa pastoral.</p></details>
+      <details><summary>¿Quién paga los estudios del seminario?</summary><p>La diócesis acompaña económicamente a sus seminaristas, con la ayuda generosa de los fieles. Que lo económico no sea un obstáculo para preguntar.</p></details>
+      <details><summary>Soy mujer y siento un llamado. ¿A quién acudo?</summary><p>Escríbenos igualmente. Te pondremos en contacto con comunidades religiosas y con una religiosa que pueda acompañar tu discernimiento.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<style>
+#noticias .lect{max-width:860px;margin:44px auto 0;background:var(--dark);color:#fff;padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:3px solid var(--gold)}
+#noticias .lect b{display:block;font:400 clamp(22px,2.6vw,28px)/1.2 "Playfair Display",serif;color:var(--gold)}
+#noticias .lect span{color:rgba(255,255,255,.75);font-size:16px}
+.nfilt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.nfilt button{min-height:44px;padding:0 20px;border:1px solid var(--gold);background:#fff;color:var(--ink);font:600 13px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.nfilt button:hover{background:var(--soft)}
+.nfilt button[aria-pressed=true]{background:var(--gold);color:#fff}
+.nfilt button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nws{margin-top:28px!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:48px}
+.nw{background:#fff;border-top:3px solid var(--gold);padding:22px 22px 18px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.nw .src{font:600 12px/1.4 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-d)}
+.nw h3{font-size:20px;line-height:1.3;letter-spacing:0;margin:10px 0 10px}
+.nw h3 a{text-decoration:none;color:var(--ink)}.nw h3 a:hover{color:var(--gold-d)}
+.nw p{color:var(--mute);font-size:16px;margin:0 0 14px;flex:1}
+.nw .more{font:600 12.5px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);text-decoration:none;padding:6px 0}
+.nw .more:hover{color:var(--gold-d)}
+.fuentes{margin:56px auto 0;text-align:center;border-top:2px solid var(--gold);padding-top:30px;max-width:860px}
+.fuentes h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
+.fuentes .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.fuentes .row a{background:none;color:var(--ink);border:1px solid var(--gold)}
+.fuentes .row a:hover{background:var(--soft)}
+.nnote{text-align:center;font-size:14px;font-style:italic;color:var(--mute);margin:22px auto 0}
+#noticias{background:var(--soft)}
+</style>
+<section id="noticias">
+  <div class="wrap">
+    <h2>Noticias</h2>
+    <p class="lead">Noticias de la Iglesia sobre las tres vocaciones: el sacerdocio, el matrimonio y la vida consagrada.</p>
+    <div class="nfilt" role="group" aria-label="Filtrar noticias">
+      <button type="button" data-f="sacerdotes" aria-pressed="true">Sacerdocio</button>
+      <button type="button" data-f="matrimonio" aria-pressed="false">Matrimonio</button>
+      <button type="button" data-f="vida" aria-pressed="false">Vida Consagrada</button>
+      <button type="button" data-f="laicado" aria-pressed="false">Laicado</button>
+    </div>
+    <div class="nws"><article class="nw" data-cat="laicado"><span class="src">El Visitante · 13 nov 2026</span><h3><a href="https://elvisitantepr.com/leon-xiv-en-chiclayo-la-participacion-de-los-laicos-no-es-una-concesion-sino-una-expresion-de-su-dignidad-bautismal/">León XIV en Chiclayo: «La participación de los laicos no es una concesión, sino una expresión de su dignidad bautismal»</a></h3><p>El Papa recuerda que la misión de los laicos nace del Bautismo.</p><a class="more" href="https://elvisitantepr.com/leon-xiv-en-chiclayo-la-participacion-de-los-laicos-no-es-una-concesion-sino-una-expresion-de-su-dignidad-bautismal/">Leer noticia →</a></article><article class="nw" data-cat="laicado"><span class="src">El Visitante · 1 jun 2026</span><h3><a href="https://elvisitantepr.com/seminaristas-y-laicos-de-mision-ad-gentes/">Seminaristas y laicos… de Misión Ad Gentes</a></h3><p>Jóvenes, seminaristas y laicos puertorriqueños son enviados como misioneros en el Verano Misionero.</p><a class="more" href="https://elvisitantepr.com/seminaristas-y-laicos-de-mision-ad-gentes/">Leer noticia →</a></article><article class="nw" data-cat="laicado"><span class="src">Santa Sede · 6 feb 2026</span><h3><a href="https://www.vatican.va/content/leo-xiv/es/speeches/2026/february/documents/20260206-laity-family-life.html">Discurso de León XIV a la Plenaria del Dicasterio para los Laicos, la Familia y la Vida</a></h3><p>El Papa anima a una Iglesia de familias, jóvenes, célibes y consagrados que transmita la fe con caridad.</p><a class="more" href="https://www.vatican.va/content/leo-xiv/es/speeches/2026/february/documents/20260206-laity-family-life.html">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">El Visitante · 27 nov 2026</span><h3><a href="https://elvisitantepr.com/el-cielo-con-mia-una-familia-comparte-la-fe-entre-canciones-e-historias-biblicas/">«El cielo con Mía»: una familia comparte la fe entre canciones e historias bíblicas</a></h3><p>Un matrimonio con cinco hijos crea recursos para que las familias vivan y transmitan la fe en casa.</p><a class="more" href="https://elvisitantepr.com/el-cielo-con-mia-una-familia-comparte-la-fe-entre-canciones-e-historias-biblicas/">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">El Visitante · 25 oct 2026</span><h3><a href="https://elvisitantepr.com/la-salud-mental-en-el-matrimonio/">La salud mental en el matrimonio</a></h3><p>Una reflexión sobre cómo cuidar la salud emocional de la pareja con Dios en el centro.</p><a class="more" href="https://elvisitantepr.com/la-salud-mental-en-el-matrimonio/">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">El Visitante · 31 ago 2026</span><h3><a href="https://elvisitantepr.com/desafios-y-herramientas-para-las-familias-de-hoy/">Desafíos y herramientas para las familias de hoy</a></h3><p>Recursos de la Iglesia en Puerto Rico para acompañar a los matrimonios y las familias.</p><a class="more" href="https://elvisitantepr.com/desafios-y-herramientas-para-las-familias-de-hoy/">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">El Visitante · Febrero 2026</span><h3><a href="https://elvisitantepr.com/puerto-rico-acoge-reunion-regional-del-encuentro-catolico-de-novios/">Puerto Rico acoge reunión regional del Encuentro Católico de Novios</a></h3><p>Matrimonios y sacerdotes de la región se reúnen en la isla para fortalecer la preparación de los novios.</p><a class="more" href="https://elvisitantepr.com/puerto-rico-acoge-reunion-regional-del-encuentro-catolico-de-novios/">Leer noticia →</a></article><article class="nw" data-cat="vida"><span class="src">El Visitante · Octubre 2025</span><h3><a href="https://elvisitantepr.com/cor-celebra-jubileo-de-la-vida-consagrada/">COR celebra Jubileo de la Vida Consagrada</a></h3><p>Religiosos y religiosas de Puerto Rico celebran juntos el Jubileo Nacional de la Vida Consagrada.</p><a class="more" href="https://elvisitantepr.com/cor-celebra-jubileo-de-la-vida-consagrada/">Leer noticia →</a></article><article class="nw" data-cat="vida"><span class="src">El Visitante · 2025</span><h3><a href="https://elvisitantepr.com/un-nuevo-papa-religioso/">Un nuevo papa religioso</a></h3><p>La alegría de la vida consagrada ante la elección de León XIV, religioso agustino.</p><a class="more" href="https://elvisitantepr.com/un-nuevo-papa-religioso/">Leer noticia →</a></article><article class="nw" data-cat="vida"><span class="src">El Visitante · Puerto Rico</span><h3><a href="https://elvisitantepr.com/joven-adolescente-da-a-conocer-vocaciones-en-la-iglesia/">Joven adolescente da a conocer vocaciones en la Iglesia</a></h3><p>Un adolescente puertorriqueño comparte su interés por la vida religiosa y ayuda a dar a conocer las vocaciones.</p><a class="more" href="https://elvisitantepr.com/joven-adolescente-da-a-conocer-vocaciones-en-la-iglesia/">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">El Visitante · Puerto Rico</span><h3><a href="https://elvisitantepr.com/y-si-dios-te-esta-llamando-asi-se-forman-los-futuros-sacerdotes-en-la-diocesis-de-ponce/">¿Y si Dios te está llamando? Así se forman los futuros sacerdotes en la Diócesis de Ponce</a></h3><p>Un recorrido por la formación de los seminaristas en Puerto Rico.</p><a class="more" href="https://elvisitantepr.com/y-si-dios-te-esta-llamando-asi-se-forman-los-futuros-sacerdotes-en-la-diocesis-de-ponce/">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">El Visitante · Noviembre 2026</span><h3><a href="https://elvisitantepr.com/iglesia-en-puerto-rico-celebra-con-jubilo-la-ordenacion-episcopal-de-mons-gerardo-vargas/">Iglesia en Puerto Rico celebra con júbilo la ordenación episcopal de Mons. Gerardo Vargas</a></h3><p>La ordenación del nuevo Obispo Coadjutor de Fajardo-Humacao, a la que asistieron nuestros seminaristas.</p><a class="more" href="https://elvisitantepr.com/iglesia-en-puerto-rico-celebra-con-jubilo-la-ordenacion-episcopal-de-mons-gerardo-vargas/">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">COPE · 6 dic 2026</span><h3><a href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/sacerdotes-seminaristas-abogado-obrero-viuda-asi-55-martires-murcia-20261206_3488865.html">Sacerdotes, seminaristas, un abogado, un obrero y una viuda: así fueron los 55 mártires de Murcia</a></h3><p>Entre los nuevos mártires reconocidos por León XIV hay 34 sacerdotes y cuatro seminaristas.</p><a class="more" href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/sacerdotes-seminaristas-abogado-obrero-viuda-asi-55-martires-murcia-20261206_3488865.html">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">EWTN News · 30 nov 2026</span><h3><a href="https://www.ewtnnews.com/es/etiquetas/ordenacion-sacerdotal">La Arquidiócesis de Bogotá inicia el Adviento con ocho nuevos sacerdotes y cuatro diáconos</a></h3><p>Ordenaciones en la Catedral de Bogotá en la víspera del primer domingo de Adviento.</p><a class="more" href="https://www.ewtnnews.com/es/etiquetas/ordenacion-sacerdotal">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">COPE · 17 nov 2026</span><h3><a href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/iglesia-convoca-sacerdotes-tejer-lazos-explicar-sinodalidad-encuentro-nacional-20261117_3476614.html">La Iglesia convoca a sus sacerdotes para «tejer lazos» y explicar la sinodalidad en un encuentro nacional</a></h3><p>Cientos de presbíteros y obispos de España se reúnen para reflexionar sobre el sacerdote en una Iglesia sinodal.</p><a class="more" href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/iglesia-convoca-sacerdotes-tejer-lazos-explicar-sinodalidad-encuentro-nacional-20261117_3476614.html">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">EWTN News · 16 oct 2026</span><h3><a href="https://www.ewtnnews.com/es/mundo/crece-numero-sacerdotes-mundo">Por primera vez en 5 años, crece el número de sacerdotes católicos en el mundo</a></h3><p>Las nuevas estadísticas de la Iglesia muestran más sacerdotes y menos seminaristas mayores.</p><a class="more" href="https://www.ewtnnews.com/es/mundo/crece-numero-sacerdotes-mundo">Leer noticia →</a></article><article class="nw" data-cat="sacerdotes"><span class="src">EWTN News · 2 oct 2026</span><h3><a href="https://www.aciprensa.com/noticias/128985/obispo-barron-ordena-diaconos-seminaristas">Obispo Barron ordena diáconos a 18 seminaristas del North American College en San Pedro</a></h3><p>Dieciocho seminaristas dan un paso decisivo hacia el sacerdocio en la Basílica de San Pedro.</p><a class="more" href="https://www.aciprensa.com/noticias/128985/obispo-barron-ordena-diaconos-seminaristas">Leer noticia →</a></article><article class="nw" data-cat="vida"><span class="src">EWTN News · Noviembre 2026</span><h3><a href="https://www.ewtnnews.com/es/vaticano/22-anos-milagro-intercesion-beatificacion">Murió a los 22 años y un milagro atribuido a su intercesión abre el camino a su beatificación</a></h3><p>La historia de una joven religiosa que hizo sus votos a los 21 años y cuya causa de beatificación avanza.</p><a class="more" href="https://www.ewtnnews.com/es/vaticano/22-anos-milagro-intercesion-beatificacion">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">EWTN News · Diciembre 2026</span><h3><a href="https://www.ewtnnews.com/es/vida-y-familia/experto-mexico-preparacion-matrimonio-charlas">Experto impulsa en México una preparación para el matrimonio que no se limite a unas pocas charlas</a></h3><p>Un matrimonio propone un camino más largo y profundo para preparar a las parejas al sacramento.</p><a class="more" href="https://www.ewtnnews.com/es/vida-y-familia/experto-mexico-preparacion-matrimonio-charlas">Leer noticia →</a></article><article class="nw" data-cat="matrimonio"><span class="src">COPE · 8 oct 2026</span><h3><a href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/redescubrir-belleza-matrimonio-mayor-protagonismo-familias-tarea-evangelizacion-retos-actuales-enfrentan-familias-20261008_3452369.html">Redescubrir «la belleza del matrimonio» y mayor protagonismo de las familias «en la tarea de evangelización»</a></h3><p>Los retos actuales de la pastoral familiar y la invitación a descubrir la riqueza del sacramento.</p><a class="more" href="https://www.cope.es/religion/hoy-en-dia/iglesia-espanola/noticias/redescubrir-belleza-matrimonio-mayor-protagonismo-familias-tarea-evangelizacion-retos-actuales-enfrentan-familias-20261008_3452369.html">Leer noticia →</a></article></div>
+    <div class="fuentes">
+      <h3>Más noticias</h3>
+      <div class="row">
+        <a class="btn" href="https://www.ewtn.com/es">EWTN</a>
+        <a class="btn" href="https://www.ewtnnews.com/es">EWTN News</a>
+        <a class="btn" href="https://elvisitantepr.com">El Visitante</a>
+        <a class="btn" href="https://www.cope.es/religion">COPE Religión</a>
+        <a class="btn" href="https://www.vaticannews.va/es.html">Vatican News</a>
+        <a class="btn" href="https://es.aleteia.org">Aleteia</a>
+        <a class="btn" href="https://es.zenit.org">ZENIT</a>
+        <a class="btn" href="https://omnesmag.com">Omnes</a>
+        <a class="btn" href="https://alfayomega.es">Alfa y Omega</a>
+        <a class="btn" href="https://adn.celam.org">ADN Celam</a>
+      </div>
+    </div>
+    <p class="nnote" id="nnote">Noticias actualizadas al 7 de diciembre de 2026.</p>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,80px);margin-top:48px}
+.info p{margin:0 0 18px;color:var(--mute)}
+.info a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.info b{display:block;color:var(--ink);font:600 12.5px/1.6 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+form{display:grid;gap:16px}
+label{font:600 13px/1.4 "Open Sans",Arial,sans-serif;display:grid;gap:6px}
+input,select,textarea{font:16px Vollkorn,Georgia,serif;color:var(--ink);background:#fff;border:1px solid #ccc;border-radius:0;padding:12px 14px;min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ok{display:none;padding:16px;border-left:3px solid var(--gold);background:var(--soft)}
+.ok.show{display:block}
+.small{font-size:14px;color:var(--mute);font-style:italic}
+@media(max-width:720px){.contact,.row{grid-template-columns:1fr}}
+</style>
+<section id="contacto" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Da el primer paso</h2>
+    <p class="lead">Escríbenos con confianza. Tu mensaje llega directamente al Vicario de Vocaciones.</p>
+    <div class="contact">
+      <div class="info">
+        <p><b>Vicaría de Vocaciones</b>Preseminario San Juan de Ávila<br><a href="https://maps.app.goo.gl/nQrs8eEnSbJ8MdGy5">Ave. Dr. Susoni #168<br>Hatillo, P.R. 00659</a></p>
+        <p><b>Teléfono</b><a href="tel:+17878175862">787.817.5862</a></p>
+        <p><b>Correo</b><a href="mailto:preseminario.arecibo@gmail.com">preseminario.arecibo@gmail.com</a></p>
+        <p><b>Redes sociales</b><a href="https://www.facebook.com/preseminario.arecibo">Facebook</a> · <a href="https://www.instagram.com/preseminario.arecibo">Instagram</a> · @preseminario.arecibo</p>
+      </div>
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nombre<input id="n" name="nombre" autocomplete="name" required></label>
+          <label>Edad<input id="e" name="edad" inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label>Correo electrónico<input id="m" name="correo" type="email" autocomplete="email" required></label>
+          <label>Parroquia<input id="p" name="parroquia"></label>
+        </div>
+        <label>Me interesa
+          <select id="i" name="interes">
+            <option>El sacerdocio diocesano</option>
+            <option>La vida consagrada</option>
+            <option>Discernir en general</option>
+            <option>Invitar a la vicaría a mi parroquia o escuela</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea id="t" name="mensaje"></textarea></label>
+        <div><button class="btn" type="submit">Enviar</button></div>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.mhead{background:radial-gradient(ellipse at 50% 30%,#2a2a2a 0%,var(--dark) 70%);color:#fff;text-align:center;padding:clamp(56px,9vw,110px) 0}
+.mhead h1{font-size:clamp(46px,8vw,84px);color:var(--gold);text-transform:uppercase;letter-spacing:-.04em}
+.mhead .lead{color:rgba(255,255,255,.75);font-style:normal}
+.jump{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.mat{scroll-margin-top:120px}
+.mat:nth-of-type(even){background:var(--soft)}
+.docs{list-style:none;padding:0;margin:44px auto 0;max-width:860px;border-top:1px solid var(--line)}
+.docs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.docs h3{font-size:21px;margin-bottom:4px}
+.docs p{margin:0;color:var(--mute);font-size:16px}
+.docs .meta{font:600 11.5px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--gold-d);margin-top:8px;display:block}
+.dl{white-space:nowrap}
+.mcom{max-width:860px;margin:36px auto 0;padding:26px 24px 22px;border-top:2px solid var(--gold);text-align:center}
+.mcom h3{font:400 clamp(21px,2.4vw,26px)/1.25 "Playfair Display",Georgia,serif;letter-spacing:0;margin:0;color:var(--ink)}
+.mcom .btn{font-size:12.5px;color:var(--mute)}
+.mcom .mbtn{margin-top:14px}
+.mbtn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;margin:24px auto 0;max-width:none}
+.mbtn .btn{background:none;color:var(--ink);border:0;padding:0 4px}
+.mbtn .btn:hover{background:none;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
+.mnote{text-align:center;color:var(--mute);font-style:italic;font-size:15px;margin:0 auto;padding:0 20px 56px}
+@media(max-width:600px){.docs li{grid-template-columns:1fr}.dl{justify-self:start}}
+</style>
+<div id="material" hidden>
+  <section class="mhead">
+    <div class="wrap">
+      <h1>Material</h1>
+      <p class="lead">Recursos para descargar, leer con calma y llevar a la oración. Úsalos solo o con tu director espiritual, en tu parroquia o en tu grupo juvenil.</p>
+      <div class="jump">
+        <a class="btn" href="#m-matrimonio">Matrimonio</a>
+        <a class="btn" href="#m-sacerdocio">Sacerdocio</a>
+      </div>
+    </div>
+  </section>
+  <div id="mlist"></div>
+  <p class="mnote">Documentos de muestra: sube cada PDF a la carpeta material/ con el nombre indicado para activar su descarga.</p>
+</div>
+<style>#vida .mat,#matrimonio .mat{padding-top:clamp(56px,8vw,104px)}</style>
+<div id="vida" hidden></div>
+<div id="matrimonio" hidden>
+  <section class="mat"><div class="wrap"><h2>Matrimonio</h2><p class="lead">El matrimonio es una vocación a la santidad: un camino para amar y servir a Dios formando una familia cristiana.</p>
+    <div class="mcom"><h3>Movimientos que acompañan matrimonios en nuestra diócesis</h3><p class="mbtn"><a class="btn" href="http://movimientofamiliadejesus.com">Movimiento Familia de Jesús</a><a class="btn" href="https://equipes-notre-dame.com/es/">Equipos de Nuestra Señora</a><a class="btn" href="https://juanxxiiiestadosunidos.com/historia/">Movimiento de Retiros Parroquiales Juan XXIII</a><a class="btn" href="https://es.villaregia.org/puerto-rico/">Comunidad Misionera de Villaregia</a></p></div>
+  </div></section>
+</div>
+
+<script>
+{
+  const M=[
+    {id:'m-matrimonio',t:'Matrimonio',d:'El matrimonio es una vocación a la santidad. Estos materiales ayudan a discernir el llamado a formar una familia cristiana.',docs:[
+      ['¿Estoy llamado al matrimonio?','Guía breve de discernimiento para jóvenes y adultos solteros.','matrimonio-guia-discernimiento.pdf'],
+      ['El noviazgo, camino de discernimiento','Cómo vivir el noviazgo con Dios en el centro y prepararse para el sacramento.','matrimonio-noviazgo.pdf'],
+      ['Preguntas para conversar en pareja','Temas para dialogar antes de dar el paso: fe, familia, perdón y proyecto de vida.','matrimonio-preguntas-pareja.pdf']]},
+    {id:'m-sacerdocio',t:'Sacerdocio',d:'Para quien siente la inquietud de servir a Dios y a su pueblo como sacerdote diocesano en Arecibo.',docs:[
+      ['¿Me llama Dios al sacerdocio?','Signos de una vocación sacerdotal y primeros pasos para discernirla.','sacerdocio-guia-discernimiento.pdf'],
+      ['El camino al seminario','Etapas de la formación, requisitos y proceso de admisión en la diócesis.','sacerdocio-camino-seminario.pdf'],
+      ['Diez preguntas para discernir','Un examen sencillo para llevar a la oración y a la dirección espiritual.','sacerdocio-diez-preguntas.pdf'],
+      ['Para padres de familia','Cómo acompañar a un hijo que piensa en el sacerdocio.','sacerdocio-padres.pdf']]},
+    {id:'m-consagrada',t:'Vida Consagrada',btn:[['Comunidad Misionera de Villaregia','https://es.villaregia.org/puerto-rico/'],['Monasterio Madre de Dios','https://www.monialesop.org/inicio'],['Esclavas de la Eucaristía y de la Madre de Dios','https://www.esclavasdelaeucaristia.org'],['Esclavos de la Eucaristía y de la Santísima Virgen María','https://semv.org/es/'],['Siervas de María','https://www.siervasdemariacg.org/es/'],['Hermanas de la Divina Providencia','https://cdpsisters-org.translate.goog/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en'],['Hogar Santa María Eufrasia','https://www.hogarsme.org']],d:'Para hombres y mujeres que se sienten llamados a entregarse a Dios en una comunidad religiosa o en otra forma de consagración.',docs:[
+      ['¿Qué es la vida consagrada?','Los votos de pobreza, castidad y obediencia, y las distintas formas de consagración.','consagrada-que-es.pdf'],
+      ['Comunidades religiosas en la diócesis','Directorio de comunidades de vida activa y contemplativa presentes en Arecibo.','consagrada-comunidades.pdf'],
+      ['Cómo visitar una comunidad','Qué preguntar y qué observar en una experiencia de "ven y verás".','consagrada-visita.pdf']]}
+  ];
+  document.getElementById('mlist').innerHTML=M.map(s=>`<section class="mat" id="${s.id}"><div class="wrap"><h2>${s.t}</h2><p class="lead">${s.d}</p>${s.btn?`<div class="mcom"><h3>Comunidades religiosas presentes en nuestra diócesis</h3><p class="mbtn">${s.btn.map(([t,u])=>`<a class="btn" href="${u}">${t}</a>`).join('')}</p></div>`:''}${s.docs.length?`<ul class="docs">${s.docs.map(([a,b,f])=>`<li><div><h3>${a}</h3><p>${b}</p><span class="meta">PDF · material/${f}</span></div><a class="btn dl" href="material/${f}" download>Descargar</a></li>`).join('')}</ul>`:''}</div></section>`).join('');
+
+  const home=document.getElementById('home'),mat=document.getElementById('material'),vida=document.getElementById('vida'),matri=document.getElementById('matrimonio'),navs=[...document.querySelectorAll('nav a')];
+  vida.appendChild(document.getElementById('m-consagrada'));
+  {const l=document.querySelector('#m-consagrada .lead');if(l){const f=document.createElement('div');f.className='fem';f.id='encuentro-femenino';f.innerHTML='<b class="up">Encuentro vocacional femenino</b><span class="sched">Segundo sábado de cada mes, de 8:00 a. m. a 1:00 p. m.</span><span class="lugar">Lugar: <a href="https://maps.app.goo.gl/ymFr7YUEqfNXxeRN7">Colegio Nuestra Señora del Carmen, Hatillo</a></span><a class="maplink" href="https://maps.app.goo.gl/ymFr7YUEqfNXxeRN7">Ver ubicación en el mapa →</a>';l.after(f);}}
+  {const src=document.querySelector('#m-sacerdocio .wrap'),t=document.getElementById('teologia');if(src&&t){const box=document.createElement('div');box.className='sacmat';box.id='sacerdocio-material';[...src.children].forEach(c=>box.appendChild(c.cloneNode(true)));t.after(box);}}
+  {const d=document.querySelector('#m-matrimonio .docs');if(d)document.querySelector('#matrimonio .wrap').appendChild(d.cloneNode(true));}
+  {const l=document.getElementById('lect-link');if(l){const d=new Date(),p=n=>String(n).padStart(2,'0');l.href='https://www.ewtnnews.com/es/nuestra-fe/lecturas-diarias?date='+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}}
+  {const g=document.querySelector('.nfilt'),box=document.querySelector('.nws');
+   if(g&&box){
+    /* El Visitante siempre primero dentro de cada tema */
+    [...box.querySelectorAll('.nw')].sort((a,b)=>(/El Visitante/i.test(b.querySelector('.src').textContent)?1:0)-(/El Visitante/i.test(a.querySelector('.src').textContent)?1:0)).forEach(c=>box.appendChild(c));
+    const show=(f,anim)=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f?'true':'false'));box.querySelectorAll('.nw').forEach(c=>{c.hidden=c.dataset.cat!==f;if(anim&&!c.hidden){c.classList.remove('viewin');void c.offsetWidth;c.classList.add('viewin')}})};
+    g.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)show(b.dataset.f,true)});
+    show('sacerdotes',false);
+   }}
+  {const n=document.getElementById('nnote');const upd=()=>{if(!n)return;const L=document.documentElement.lang||'es';const d=new Date();
+     const f=new Intl.DateTimeFormat(L==='en'?'en-US':L==='it'?'it-IT':'es-ES',{day:'numeric',month:'long',year:'numeric'}).format(d);
+     n.textContent=L==='en'?'News updated as of '+f+'. Articles are in Spanish.':L==='it'?'Notizie aggiornate al '+f+'. Gli articoli sono in spagnolo.':'Noticias actualizadas al '+f+'.';};
+   upd();const lg=document.getElementById('lang');if(lg)lg.addEventListener('click',()=>setTimeout(upd,0));}
+  const VIEWS={vida:['vida'],matrimonio:['matrimonio'],inicio:['inicio'],quienes:['quienes'],preseminario:['preseminario'],discernir:['discernir','oracion','apoyo','preguntas'],formacion:['formacion'],contacto:['contacto'],noticias:['noticias']};
+  const owner={};Object.entries(VIEWS).forEach(([v,ids])=>ids.forEach(id=>{const el=document.getElementById(id);if(el){el.dataset.view=v;owner[id]=v}}));
+  const viewOf=h=>{if(!h)return 'inicio';if(VIEWS[h])return h;const el=document.getElementById(h);const box=el&&el.closest('[data-view]');return box?box.dataset.view:'inicio'};
+  const route=()=>{
+    const h=location.hash.slice(1),v=viewOf(h);
+    const OUT={vida:vida,matrimonio:matri};const inMat=!!OUT[v];
+    home.hidden=inMat;mat.hidden=true;vida.hidden=v!=='vida';matri.hidden=v!=='matrimonio';
+    document.querySelectorAll('#home > section[data-view]').forEach(sec=>sec.hidden=sec.dataset.view!==v);
+    navs.forEach(a=>a.classList.toggle('on',viewOf(a.getAttribute('href').slice(1))===v&&v!=='inicio'));
+    const shown=inMat?[OUT[v]]:[...document.querySelectorAll('#home > section[data-view]')].filter(x=>!x.hidden);
+    if(route.last!==undefined&&route.last!==v)shown.forEach(x=>{x.classList.remove('viewin');void x.offsetWidth;x.classList.add('viewin')});
+    route.last=v;
+    const el=h&&document.getElementById(h);
+    if(el&&!VIEWS[h]&&!el.matches('[data-view]')){el.scrollIntoView()}else window.scrollTo(0,0);
+  };
+  window.addEventListener('hashchange',route);route();
+}
+</script>
+
+<style>
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:44px 0 52px;font-size:15px;text-align:center}
+footer b{display:block;color:var(--gold);font:400 22px/1.2 "Playfair Display",serif;margin-bottom:8px}
+footer a{text-decoration:none;color:#fff}footer a:hover{color:var(--gold)}
+.social{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:18px 0;font:600 12.5px/1 "Open Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px}
+.social a{padding:10px 0}
+</style>
+<footer>
+  <div class="wrap">
+    <b>Diócesis de Arecibo</b>
+    <div>Obispo: S.E.R. Mons. Alberto Arturo Figueroa Morales</div>
+    <div style="margin-top:6px">Vicaría de Vocaciones · Preseminario San Juan de Ávila · Ave. Dr. Susoni #168, Hatillo, P.R. 00659 · 787.817.5862</div>
+    <div class="social">
+      <a href="https://www.facebook.com/preseminario.arecibo">Preseminario en Facebook</a>
+      <a href="https://www.instagram.com/preseminario.arecibo">Preseminario en Instagram</a>
+    </div>
+    <div class="social" style="margin-top:0">
+      <a href="https://www.diocesisdearecibo.org">Sitio de la diócesis</a>
+      <a href="https://www.facebook.com/diocesisdearecibo">Facebook</a>
+      <a href="https://www.instagram.com/diocesisarecibo">Instagram</a>
+      <a href="https://www.youtube.com/@Diocesis_Arecibo">YouTube</a>
+    </div>
+    <div>© 2026 Vicaría de Vocaciones · Diócesis de Arecibo</div>
+  </div>
+</footer>
+
+<script>
+{
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  const v=id=>document.getElementById(id).value.trim();
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const L=document.documentElement.lang,EN=L==='en',IT=L==='it';
+    if(!v('n')||!v('m')){ok.textContent=EN?'Please enter your name and email.':IT?'Per favore, scrivi il tuo nome e la tua email.':'Por favor, escribe tu nombre y tu correo.';ok.classList.add('show');return;}
+    const body=`Nombre: ${v('n')}\nEdad: ${v('e')}\nCorreo: ${v('m')}\nParroquia: ${v('p')}\nInterés: ${v('i')}\n\n${v('t')}`;
+    const href='mailto:preseminario.arecibo@gmail.com?subject='+encodeURIComponent('Vocaciones: '+v('n'))+'&body='+encodeURIComponent(body);
+    ok.textContent=EN?('Thank you, '+v('n')+'. Your email app will open with the message ready. If it does not open, write to us at preseminario.arecibo@gmail.com or call 787.817.5862.'):IT?('Grazie, '+v('n')+'. Si aprirà il tuo programma di posta con il messaggio pronto. Se non si apre, scrivici a preseminario.arecibo@gmail.com o chiama il 787.817.5862.'):('Gracias, '+v('n')+'. Se abrirá tu programa de correo con el mensaje listo. Si no se abre, escríbenos a preseminario.arecibo@gmail.com o llama al 787.817.5862.');
+    ok.classList.add('show');
+    try{location.href=href}catch(e){}
+  });
+}
+</script>
+
+<script>
+{
+  const fit=()=>{
+    const ks=[...document.querySelectorAll('.sem h3 .kick:not(.free)')];if(!ks.length)return;
+    let f=15;
+    const over=()=>ks.some(k=>{const r=document.createRange();r.selectNodeContents(k);return r.getBoundingClientRect().width>k.clientWidth+.5});
+    ks.forEach(k=>k.style.fontSize=f+'px');
+    ks.forEach(k=>k.classList.remove('wrap'));
+    let g=0;while(over()&&f>11&&g++<40){f-=.25;ks.forEach(k=>k.style.fontSize=f+'px')}
+    if(over())ks.forEach(k=>k.classList.add('wrap'));
+  };
+  window.__fitKicks=fit;
+  const ro=new ResizeObserver(fit);document.querySelectorAll('.sem').forEach(c=>ro.observe(c));
+  if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+
+<script>
+{
+  const T={en:{"La Etapa Propedéutica según la Ratio Fundamentalis":"The Propaedeutic Stage according to the Ratio Fundamentalis","Cerrar":"Close","La etapa propedéutica según la Ratio Fundamentalis":"The propaedeutic stage according to the Ratio Fundamentalis","Una etapa necesaria y con identidad propia: un tiempo de discernimiento para decidir si continuar hacia el sacerdocio o emprender otro camino de vida.":"A necessary stage with its own identity: a time of discernment to decide whether to continue toward the priesthood or take up another path in life.","Sentar una base sólida para la vida espiritual: oración, vida sacramental, Liturgia de las Horas, familiaridad con la Palabra de Dios y tiempos de silencio.":"Laying a solid foundation for the spiritual life: prayer, sacramental life, the Liturgy of the Hours, familiarity with the Word of God and times of silence.","Crecer en el conocimiento de sí mismo, como fundamento de la maduración humana y personal.":"Growing in self-knowledge as the foundation for human and personal maturity.","Un primer acercamiento a la doctrina de la fe a través del Catecismo de la Iglesia Católica, distinto de los estudios filosóficos.":"A first approach to the doctrine of the faith through the Catechism of the Catholic Church, distinct from philosophical studies.","Vivir el discernimiento vocacional dentro de la vida comunitaria.":"Living vocational discernment within community life.","Fortalecer la comunión con el obispo, el presbiterio y la Iglesia diocesana.":"Strengthening communion with the bishop, the presbyterate and the diocesan Church.","Realizarse, en lo posible, separada del Seminario Mayor y con formadores propios; su duración es normalmente de uno a dos años.":"Taking place, where possible, apart from the Major Seminary and with its own formators; it normally lasts one to two years.","Visitar clerus.va":"Visit clerus.va","Espacio para foto":"Photo space","El Papa anima a una Iglesia de familias, jóvenes, célibes y consagrados que transmita la fe con caridad.":"The Pope encourages a Church of families, young people, single people and consecrated persons that passes on the faith in charity.","Jóvenes, seminaristas y laicos puertorriqueños son enviados como misioneros en el Verano Misionero.":"Puerto Rican young people, seminarians and lay faithful are sent out as missionaries in the Mission Summer.","El Papa recuerda que la misión de los laicos nace del Bautismo.":"The Pope recalls that the mission of the lay faithful is born of Baptism.","Laicado":"Laity","Discernimiento":"Discernment","Un adolescente puertorriqueño comparte su interés por la vida religiosa y ayuda a dar a conocer las vocaciones.":"A Puerto Rican teenager shares his interest in religious life and helps make vocations known.","La alegría de la vida consagrada ante la elección de León XIV, religioso agustino.":"The joy of consecrated life at the election of Leo XIV, an Augustinian religious.","Religiosos y religiosas de Puerto Rico celebran juntos el Jubileo Nacional de la Vida Consagrada.":"Religious men and women of Puerto Rico celebrate the National Jubilee of Consecrated Life together.","Matrimonios y sacerdotes de la región se reúnen en la isla para fortalecer la preparación de los novios.":"Couples and priests from the region gather on the island to strengthen marriage preparation for engaged couples.","Recursos de la Iglesia en Puerto Rico para acompañar a los matrimonios y las familias.":"Resources from the Church in Puerto Rico to accompany married couples and families.","Una reflexión sobre cómo cuidar la salud emocional de la pareja con Dios en el centro.":"A reflection on caring for a couple’s emotional health with God at the center.","Un matrimonio con cinco hijos crea recursos para que las familias vivan y transmitan la fe en casa.":"A married couple with five children creates resources to help families live and pass on the faith at home.","Los retos actuales de la pastoral familiar y la invitación a descubrir la riqueza del sacramento.":"Today’s challenges in family ministry and the call to discover the richness of the sacrament.","Un matrimonio propone un camino más largo y profundo para preparar a las parejas al sacramento.":"A married couple proposes a longer, deeper path to prepare couples for the sacrament.","La historia de una joven religiosa que hizo sus votos a los 21 años y cuya causa de beatificación avanza.":"The story of a young sister who made her vows at 21 and whose beatification cause is moving forward.","Filtrar noticias":"Filter news","Sacerdotes":"Priests","Todas":"All","Dieciocho seminaristas dan un paso decisivo hacia el sacerdocio en la Basílica de San Pedro.":"Eighteen seminarians take a decisive step toward the priesthood at St. Peter’s Basilica.","Las nuevas estadísticas de la Iglesia muestran más sacerdotes y menos seminaristas mayores.":"New Church statistics show more priests and fewer major seminarians.","Cientos de presbíteros y obispos de España se reúnen para reflexionar sobre el sacerdote en una Iglesia sinodal.":"Hundreds of priests and bishops in Spain gather to reflect on the priest in a synodal Church.","Ordenaciones en la Catedral de Bogotá en la víspera del primer domingo de Adviento.":"Ordinations at Bogotá Cathedral on the eve of the First Sunday of Advent.","Entre los nuevos mártires reconocidos por León XIV hay 34 sacerdotes y cuatro seminaristas.":"Among the new martyrs recognized by Leo XIV are 34 priests and four seminarians.","La ordenación del nuevo Obispo Coadjutor de Fajardo-Humacao, a la que asistieron nuestros seminaristas.":"The ordination of the new Coadjutor Bishop of Fajardo-Humacao, attended by our seminarians.","Un recorrido por la formación de los seminaristas en Puerto Rico.":"A look at how seminarians are formed in Puerto Rico.","Selección de noticias actualizada el 7 de diciembre de 2026.":"News selection updated December 7, 2026. Articles are in Spanish.","Más noticias":"More news","Leer noticia →":"Read article →","Leer las lecturas":"Read the readings","La Palabra de Dios para hoy, en EWTN News.":"God’s Word for today, on EWTN News (in Spanish).","Lecturas del día":"Today’s readings","Noticias de la Iglesia sobre las tres vocaciones: el sacerdocio, el matrimonio y la vida consagrada.":"Church news about the three vocations: the priesthood, marriage and consecrated life.","Noticias":"News","Hoy damos gracias a Dios por los frutos de esta década: siete sacerdotes ordenados para nuestra diócesis y una comunidad de seminaristas que sigue creciendo, y que al cumplirse el aniversario contaba con trece jóvenes en formación.":"Today we give thanks to God for the fruits of this decade: seven priests ordained for our diocese and a growing community of seminarians, which numbered thirteen young men in formation at the time of the anniversary.","El 19 de diciembre de 2015 se bendijeron las instalaciones de nuestro preseminario diocesano. Aquel día comenzó, bajo el patronato de San José, la obra vocacional de la Diócesis de Arecibo. Durante el episcopado de Mons. Daniel Fernández Torres, el entonces Preseminario San José se convirtió en un espacio diocesano de discernimiento, con el propósito de sembrar una verdadera cultura vocacional sacerdotal.":"On December 19, 2015, the facilities of our diocesan pre-seminary were blessed. That day, under the patronage of Saint Joseph, the vocation work of the Diocese of Arecibo began. During the episcopate of Bishop Daniel Fernández Torres, what was then the Preseminario San José became a diocesan space for discernment, with the aim of fostering a true culture of priestly vocations.","Retrato atribuido a El Greco":"Portrait attributed to El Greco","Ver ubicación en el mapa →":"View location on the map \u2192","Lugar:":"Place:","(de 14 años en adelante)":"(ages 14 and up)","Encuentro para varones":"Gathering for young men","Seminaristas por año formativo, de 2015 a 2026":"Seminarians per formation year, 2015 to 2026","El número indica la cantidad de seminaristas en ese año formativo.":"Each number is the count of seminarians in that formation year.","Formación en Puerto Rico":"Formation in Puerto Rico","Formación en España":"Formation in Spain","Estadística Vocacional":"Vocation Statistics","Licenciatura en Dogmática":"Licentiate in Dogmatic Theology","Licenciatura en Derecho Canónico":"Licentiate in Canon Law","Sacerdotes que hicieron licenciaturas en España":"Priests who earned licentiates in Spain","Sacerdotes que hicieron su formación en España":"Priests who were formed in Spain","El Preseminario sirve como lugar de encuentro para los Talleres Vocacionales masculinos y los encuentros vocacionales femeninos. También es la casa formativa diocesana de los seminaristas.":"The Pre-seminary is the meeting place for the men’s Vocation Workshops and the women’s vocation gatherings. It is also the diocesan formation house for the seminarians.","Hoy":"Today","El Preseminario pasó a llamarse «Preseminario San Juan de Ávila».":"The Pre-seminary was renamed “Preseminario San Juan de Ávila.”","Agosto de 2022":"August 2022","Además, las casas de formación en Villava y Pamplona acogieron a sacerdotes que realizaron licenciaturas como parte de su formación permanente. Dos sacerdotes formados en el antiguo Seminario Regina Cleri de la Diócesis de Ponce realizaron licenciaturas en Derecho Canónico y Dogmática en España.":"In addition, the formation houses in Villava and Pamplona welcomed priests who earned licentiates as part of their ongoing formation. Two priests formed at the former Regina Cleri Seminary of the Diocese of Ponce earned licentiates in Canon Law and Dogmatic Theology in Spain.","Formación en España. Durante esos años, nuestra diócesis tuvo un tiempo de formación en el Seminario Mayor Diocesano San José, y los seminaristas realizaban su formación académica en la Universidad de Navarra (UNAV). Fruto de ese tiempo han sido ordenados 7 sacerdotes.":"Formation in Spain. During those years our diocese had a period of formation at the San José Diocesan Major Seminary, and the seminarians did their academic studies at the University of Navarra (UNAV). Seven priests have been ordained as the fruit of that time.","El Preseminario fue bendecido por Mons. Daniel Fernández Torres con el nombre de «Preseminario San José». Comenzó como el lugar donde se ofrecían los Talleres Vocacionales, para luego iniciar la formación en el Seminario Mayor Diocesano San José en Navarra, España.":"The Pre-seminary was blessed by Bishop Daniel Fernández Torres under the name “Preseminario San José.” It began as the place where the Vocation Workshops were held, before formation began at the San José Diocesan Major Seminary in Navarre, Spain.","Antes de ser elegidas como preseminario, estas instalaciones eran la casa de las Hermanas de la Caridad del Sagrado Corazón de Jesús (Hermanas Corazonistas). Con el tiempo, la casa se fue transformando en lo que hoy es el Preseminario de la Diócesis de Arecibo.":"Before being chosen as the pre-seminary, these facilities were the house of the Sisters of Charity of the Sacred Heart of Jesus (Corazonista Sisters). Over time, the house was transformed into what is today the Pre-seminary of the Diocese of Arecibo.","Antes de 2015":"Before 2015","Fruto de estos 10 años, nuestra diócesis ha sido bendecida con 7 sacerdotes y, al cumplirse el aniversario, contaba con 13 seminaristas.":"As the fruit of these 10 years, our diocese has been blessed with 7 priests and, at the time of the anniversary, had 13 seminarians.","El 19 de diciembre de 2015 se bendijeron las instalaciones de nuestro preseminario diocesano y comenzó la obra vocacional diocesana bajo el patronato de San José. Durante el episcopado de Mons. Daniel Fernández Torres, el Preseminario San José se convirtió en un espacio diocesano de discernimiento con el fin de comenzar una cultura vocacional sacerdotal.":"On December 19, 2015, the facilities of our diocesan pre-seminary were blessed and the diocese’s vocation work began under the patronage of Saint Joseph. During the episcopate of Bishop Daniel Fernández Torres, the Preseminario San José became a diocesan space for discernment, with the aim of building a culture of priestly vocations.","años del Preseminario":"years of the Pre-seminary","Lugar: Colegio Nuestra Señora del Carmen, Hatillo.":"Place: Colegio Nuestra Señora del Carmen, Hatillo.","Segundo sábado de cada mes, de 8:00 a. m. a 1:00 p. m.":"Second Saturday of each month, 8:00 a.m. to 1:00 p.m.","Encuentro vocacional femenino":"Women’s vocation gathering","Cuarto sábado de cada mes, de 8:00 a. m. a 12:00 p. m.":"Fourth Saturday of each month, 8:00 a.m. to 12:00 p.m.","Encuentros para jóvenes":"Meetings for young men","El Preseminario San Juan de Ávila es el espacio de la Vicaría de Vocaciones donde los jóvenes de la Diócesis de Arecibo dan sus primeros pasos de discernimiento, con oración, formación, dirección espiritual y convivencia con los seminaristas.":"The Preseminario San Juan de Ávila is where young people of the Diocese of Arecibo take their first steps in discernment, through prayer, formation, spiritual direction and time with the seminarians.","Historia del Preseminario":"History of the Pre-seminary","Del clero secular español desde 1946":"Of the Spanish diocesan clergy since 1946","7 de octubre de 2012, por el Papa Benedicto XVI; primer sacerdote diocesano con este título":"October 7, 2012, by Pope Benedict XVI; the first diocesan priest given this title","Doctor de la Iglesia":"Doctor of the Church","10 de mayo":"May 10","Fiesta":"Feast day","Papa San Pablo VI":"Pope Saint Paul VI","31 de mayo de 1970":"May 31, 1970","Canonización":"Canonization","Papa León XIII":"Pope Leo XIII","4 de abril de 1894":"April 4, 1894","Beatificación":"Beatification","Fue consejero de santos como Teresa de Jesús, Juan de Dios y Francisco de Borja. Por su vida entregada al ministerio y su amor a la Eucaristía, es modelo para todo sacerdote diocesano y para quienes se preparan para serlo.":"He counseled saints such as Teresa of Jesus, John of God and Francis Borgia. For his life given to ministry and his love of the Eucharist, he is a model for every diocesan priest and for those preparing to become one.","Sacerdote diocesano español, nacido hacia 1499 o 1500 en Almodóvar del Campo y fallecido el 10 de mayo de 1569 en Montilla. Conocido como el «Maestro Ávila», fue un gran predicador y director de almas en Andalucía, fundó colegios y una universidad, y su enseñanza sobre la formación de los sacerdotes influyó en el Concilio de Trento.":"A Spanish diocesan priest, born around 1499 or 1500 in Almodóvar del Campo and died on May 10, 1569 in Montilla. Known as “Master Ávila,” he was a great preacher and spiritual director in Andalusia, founded colleges and a university, and his teaching on the formation of priests influenced the Council of Trent.","San Juan de Ávila":"Saint John of Ávila","Nuestro patrono":"Our patron","San Juan de Ávila, presbítero y Doctor de la Iglesia":"Saint John of Ávila, priest and Doctor of the Church","Casa de discernimiento de la Diócesis de Arecibo para los jóvenes que se preguntan si Dios los llama al sacerdocio.":"The Diocese of Arecibo’s home of discernment for young men asking whether God is calling them to the priesthood.","Preseminario":"Pre-seminary","Orden de Predicadores (dominicos)":"Order of Preachers (Dominicans)","Tradición":"Tradition","Facultad de Teología, Pontificia Universidad Santo Tomás de Aquino (Angelicum), Roma: doble titulación con el STB":"Faculty of Theology, Pontifical University of Saint Thomas Aquinas (Angelicum), Rome: double degree with the STB","Vínculo académico":"Academic partner","Association of Theological Schools (ATS) en EE. UU. y Canadá":"Association of Theological Schools (ATS) in the United States and Canada","Acreditación":"Accreditation",", ext. 2227 y 2031":", ext. 2227 and 2031","Visitar la EGTM":"Visit the EGTM","Dirección":"Address","Secretaría":"Office","Director":"Director","Movimiento de Retiros Parroquiales Juan XXIII":"John XXIII Parish Retreat Movement","Equipos de Nuestra Señora":"Teams of Our Lady","El matrimonio es una vocación a la santidad: un camino para amar y servir a Dios formando una familia cristiana.":"Marriage is a vocation to holiness: a path to love and serve God by forming a Christian family.","Movimiento Familia de Jesús":"Familia de Jesús Movement","Movimientos que acompañan matrimonios en nuestra diócesis":"Movements that accompany married couples in our diocese","Escríbele":"Write to him","Como Promotor Vocacional de la diócesis, acompaña a los jóvenes que se preguntan por su vocación y da a conocer la vocación sacerdotal en parroquias, escuelas y grupos juveniles. Puedes escribirle o llamarle con toda confianza.":"As the diocese’s Vocation Promoter, he accompanies young people who are asking about their vocation and makes the priestly vocation known in parishes, schools and youth groups. Feel free to write or call him.","P. Ernest Cruz Córdoba":"Fr. Ernest Cruz Córdoba","Promotor Vocacional":"Vocation Promoter","La Diócesis de Arecibo fue erigida en 1960 y abarca los municipios de Isabela, Quebradillas, Camuy, Hatillo, Arecibo, Barceloneta, Florida, Manatí, Vega Baja, Vega Alta, Lares, Utuado, Ciales, Morovis, Corozal y Orocovis. Su obispo es S.E.R. Mons. Alberto Arturo Figueroa Morales.":"The Diocese of Arecibo was established in 1960 and includes the municipalities of Isabela, Quebradillas, Camuy, Hatillo, Arecibo, Barceloneta, Florida, Manatí, Vega Baja, Vega Alta, Lares, Utuado, Ciales, Morovis, Corozal and Orocovis. Its bishop is the Most Rev. Alberto Arturo Figueroa Morales.","Nuestra diócesis":"Our diocese","Promoción de la oración diocesana y parroquial por los futuros sacerdotes.":"Promoting diocesan and parish prayer for future priests.","Cercanía con los seminaristas de la diócesis durante toda su formación.":"Staying close to the diocese’s seminarians throughout their formation.","Seguimiento de los seminaristas":"Support for seminarians","Charlas, testimonios y encuentros de oración con jóvenes y familias.":"Talks, testimonies and prayer gatherings with young people and families.","Visitas a parroquias y escuelas":"Visits to parishes and schools","Encuentros de oración, formación y convivencia, primer paso hacia el seminario.":"Gatherings for prayer, formation and fellowship, the first step toward the seminary.","Conversaciones de discernimiento con quien se pregunta por su vocación.":"Discernment conversations with anyone asking about their vocation.","Acompañamiento personal":"Personal accompaniment","Nuestra sede es el Preseminario San Juan de Ávila, en Hatillo, casa donde se reúnen los jóvenes que inician su discernimiento y desde donde se coordina la pastoral vocacional de la diócesis.":"Our home is the Preseminario San Juan de Ávila in Hatillo, where young men beginning their discernment gather and from which the diocese’s vocation ministry is coordinated.","Trabajamos junto a las parroquias, las familias, las escuelas y los movimientos de la diócesis, convencidos de que toda la comunidad cristiana está llamada a orar por las vocaciones y a sembrarlas.":"We work alongside the parishes, families, schools and movements of the diocese, convinced that the whole Christian community is called to pray for vocations and to sow them.","Por encargo del Obispo de Arecibo, la Vicaría ayuda a los jóvenes a descubrir el llamado que Dios hace a cada uno y acompaña de cerca a quienes sienten la inquietud de entregar su vida como sacerdotes diocesanos o como consagrados.":"On behalf of the Bishop of Arecibo, the Office helps young people discover the call God gives to each one and closely accompanies those who feel drawn to give their lives as diocesan priests or as consecrated persons.","Nuestra misión":"Our mission","La Vicaría de Vocaciones es el servicio de la Diócesis de Arecibo dedicado a promover, acompañar y cuidar las vocaciones al sacerdocio y a la vida consagrada.":"The Office of Vocations is the service of the Diocese of Arecibo dedicated to promoting, accompanying and caring for vocations to the priesthood and consecrated life.","Quiénes somos":"About us","Comunidades religiosas presentes en nuestra diócesis":"Religious communities present in our diocese","Esclavos de la Eucaristía y de la Santísima Virgen María":"Slaves of the Eucharist and of the Blessed Virgin Mary","Hogar Santa María Eufrasia":"Saint Mary Euphrasia Home","Hermanas de la Divina Providencia":"Sisters of Divine Providence","Siervas de María":"Servants of Mary","Esclavas de la Eucaristía y de la Madre de Dios":"Handmaids of the Eucharist and of the Mother of God","Monasterio Madre de Dios":"Mother of God Monastery","Comunidad Misionera de Villaregia":"Missionary Community of Villaregia","Vida Consagrada":"Consecrated Life","Vicaría de Vocaciones": "Office of Vocations", "Diócesis de Arecibo": "Diocese of Arecibo", "Discernir": "Discern", "Oración": "Prayer", "Seminario": "Seminary", "Preguntas": "Questions", "Material": "Resources", "Contacto": "Contact", "«Ven y verás»": "“Come and see”", "Juan 1, 39": "John 1:39", "Dios tiene un plan para tu vida. La Vicaría de Vocaciones de la Diócesis de Arecibo te acompaña a escucharlo, con calma y sin presiones, ya sea al sacerdocio, a la vida consagrada o al matrimonio.": "God has a plan for your life. The Office of Vocations of the Diocese of Arecibo walks with you as you listen for it, calmly and without pressure, whether to the priesthood, consecrated life or marriage.", "Habla con nosotros": "Talk with us", "Cómo discernir": "How to discern", "Discernir es aprender a reconocer la voz de Dios. No se hace solo ni de prisa.": "Discernment is learning to recognize the voice of God. It is not done alone or in a hurry.", "Ora cada día": "Pray every day", "Dedica un tiempo fijo al silencio, a la Palabra y, si puedes, a la Liturgia de las Horas o a la adoración eucarística.": "Set aside a fixed time for silence and the Word and, if you can, for the Liturgy of the Hours or Eucharistic adoration.", "Vive los sacramentos": "Live the sacraments", "La Misa dominical y la confesión frecuente ordenan el corazón y te disponen a escuchar.": "Sunday Mass and frequent confession set the heart in order and open you to listen.", "Busca un guía": "Find a guide", "Un sacerdote o director espiritual te ayuda a leer lo que vas sintiendo y a no caminar a ciegas.": "A priest or spiritual director helps you understand what you are experiencing so you do not walk blindly.", "Da un paso concreto": "Take a concrete step", "Escríbenos, participa en un retiro vocacional o visita el seminario. Preguntar no te compromete.": "Write to us, join a vocation retreat or visit the seminary. Asking does not commit you to anything.", "Caminos de vocación": "Vocational paths", "Todos estamos llamados a la santidad. Cada vocación es una forma concreta de amar.": "We are all called to holiness. Each vocation is a concrete way of loving.", "Sacerdocio diocesano": "Diocesan priesthood", "El sacerdote diocesano sirve al pueblo de Dios en una diócesis concreta, junto a su obispo: celebra los sacramentos, predica la Palabra y acompaña a las familias de nuestras parroquias del norte de Puerto Rico.": "A diocesan priest serves the people of God in a particular diocese alongside his bishop: he celebrates the sacraments, preaches the Word and accompanies the families of our parishes in northern Puerto Rico.", "Conoce el seminario →": "Learn about the seminary →", "Vida consagrada": "Consecrated life", "Religiosos y religiosas entregan su vida a Dios mediante los votos de pobreza, castidad y obediencia, en comunidades de vida activa o contemplativa. Te ayudamos a conocer las comunidades presentes en la diócesis.": "Religious men and women give their lives to God through the vows of poverty, chastity and obedience, in active or contemplative communities. We can help you get to know the communities present in the diocese.", "Pide orientación →": "Ask for guidance →", "Matrimonio y vida laical": "Marriage and lay life", "El matrimonio es también una vocación: un camino de santidad en la familia. Discernir bien es igualmente importante para quien se siente llamado a formar un hogar.": "Marriage is also a vocation: a path to holiness within the family. Discerning well matters just as much for those who feel called to build a home.", "Escríbenos →": "Write to us →", "Oración por las vocaciones": "Prayer for vocations", "Señor Jesús, Buen Pastor,": "Lord Jesus, Good Shepherd,", "que llamaste a tus apóstoles a orillas del mar,": "who called your apostles by the shore of the sea,", "llama hoy a jóvenes de nuestra Diócesis de Arecibo": "call young people of our Diocese of Arecibo today", "a seguirte como sacerdotes, consagrados y esposos fieles.": "to follow you as priests, consecrated persons and faithful spouses.", "Dales un corazón valiente para escuchar": "Give them a courageous heart to listen", "y generoso para responder.": "and a generous heart to respond.", "Por intercesión de San Felipe Apóstol": "Through the intercession of Saint Philip the Apostle", "y de la Virgen María, Madre de la Divina Providencia.": "and of the Virgin Mary, Mother of Divine Providence.", "Amén.": "Amen.", "El camino al sacerdocio": "The path to the priesthood", "Los seminaristas de la Diócesis de Arecibo se forman en el Seminario Propedéutico Interdiocesano San Pablo VI, en Naranjito, y en el Seminario Mayor Interdiocesano María, Madre de la Divina Providencia, en Ponce, según las etapas que propone la Iglesia.": "Seminarians of the Diocese of Arecibo are formed at the Saint Paul VI Interdiocesan Propaedeutic Seminary in Naranjito and at the Mary, Mother of Divine Providence Interdiocesan Major Seminary in Ponce, following the stages set out by the Church.", "Talleres Vocacionales": "Vocation Workshops", "El primer paso para discernir la vocación: encuentros de oración, formación y convivencia para conocer el llamado de Dios.": "The first step in discerning a vocation: gatherings for prayer, formation and fellowship to come to know God’s call.", "Propedéutica": "Propaedeutic", "Un año de base: oración, vida comunitaria y conocimiento de uno mismo.": "A foundational year: prayer, community life and self-knowledge.", "Discipular": "Discipleship", "Estudios de filosofía y crecimiento como discípulo de Cristo.": "Philosophy studies and growth as a disciple of Christ.", "Configuradora": "Configuration", "Estudios de teología; el seminarista se configura con Cristo Pastor.": "Theology studies; the seminarian is configured to Christ the Shepherd.", "Pastoral": "Pastoral", "Servicio en parroquia, ordenación diaconal y, luego, sacerdotal.": "Parish service, diaconal ordination and then priestly ordination.", "Requisitos generales para iniciar el proceso: ser varón católico, bautizado y confirmado, con al menos la escuela superior terminada y una vida de fe activa en su parroquia. Cada caso se conversa personalmente con el vicario.": "General requirements to begin the process: to be a Catholic man, baptized and confirmed, with at least a high school diploma and an active life of faith in his parish. Each case is discussed personally with the vicar.", "Santa Sede · Ciudad del Vaticano": "Holy See · Vatican City", "Dicasterio": "Dicastery", "para el Clero": "for the Clergy", "Es el organismo de la Curia Romana que acompaña, en nombre del Papa, todo lo relacionado con los sacerdotes y diáconos diocesanos: su vida, su ministerio y su formación.": "It is the office of the Roman Curia that oversees, on behalf of the Pope, everything related to diocesan priests and deacons: their life, their ministry and their formation.", "Ayuda a los obispos en la pastoral vocacional y en la buena marcha de los seminarios, y aprueba la erección de los seminarios interdiocesanos, como los de Puerto Rico. Sus documentos orientan la formación que reciben nuestros seminaristas.": "It assists bishops in vocation ministry and in the sound running of seminaries, and approves the erection of interdiocesan seminaries such as those in Puerto Rico. Its documents guide the formation our seminarians receive.", "Visitar vatican.va": "Visit vatican.va", "Documentos sobre la formación sacerdotal": "Documents on priestly formation", "Pastores Dabo Vobis": "Pastores Dabo Vobis", "(Os daré pastores)": "(I Will Give You Shepherds)", "San Juan Pablo II · 25 de marzo de 1992": "Saint John Paul II · March 25, 1992", "Ratio Fundamentalis Institutionis Sacerdotalis": "Ratio Fundamentalis Institutionis Sacerdotalis", "(Plan Fundamental de la Formación Sacerdotal)": "(Basic Plan for Priestly Formation)", "El Don de la Vocación Presbiteral · 8 de diciembre de 2016 (PDF)": "The Gift of the Priestly Vocation · December 8, 2016 (PDF, Spanish)", "Palabras del Santo Padre a los futuros sacerdotes": "Words of the Holy Father to future priests", "Carta de León XIV al Seminario Mayor «San Carlos y San Marcelo» de Trujillo": "Letter of Leo XIV to the “San Carlos y San Marcelo” Major Seminary of Trujillo", "Con ocasión de los 400 años de su fundación · 4 de noviembre de 2025": "On the 400th anniversary of its founding · November 4, 2025", "Seminario Propedéutico Interdiocesano": "Interdiocesan Propaedeutic Seminary", "San Pablo VI": "Saint Paul VI", "Es la primera casa del seminarista después de los Talleres Vocacionales. Aquí comienza la etapa propedéutica, un tiempo para echar raíces: aprender a orar, a vivir en comunidad y a conocerse a sí mismo antes de iniciar los estudios eclesiásticos.": "It is the seminarian’s first home after the Vocation Workshops. The propaedeutic stage begins here, a time to put down roots: learning to pray, to live in community and to know oneself before beginning ecclesiastical studies.", "Lo comparten jóvenes de varias diócesis de Puerto Rico, lo que ayuda a vivir desde el principio la comunión de la Iglesia en la isla.": "Young men from several dioceses of Puerto Rico share it, which helps them live the communion of the Church on the island from the very beginning.", "Vida de oración diaria: Misa, Liturgia de las Horas y adoración.": "Daily prayer life: Mass, Liturgy of the Hours and adoration.", "Acompañamiento espiritual y formación humana.": "Spiritual accompaniment and human formation.", "Introducción a la Sagrada Escritura y al Catecismo.": "Introduction to Sacred Scripture and the Catechism.", "Vida comunitaria, trabajo y servicio pastoral sencillo.": "Community life, work and simple pastoral service.", "Etapa": "Stage", "Duración": "Length", "Generalmente un año": "Usually one year", "Patrono": "Patron", "Seminario Mayor Interdiocesano": "Interdiocesan Major Seminary", "María, Madre de la Divina Providencia": "Mary, Mother of Divine Providence", "Al terminar el propedéutico, el seminarista continúa su formación en el Seminario Mayor. Allí vive las etapas discipular y configuradora, que integran los estudios de filosofía y teología con la formación humana, espiritual y pastoral.": "After the propaedeutic year, the seminarian continues his formation at the Major Seminary. There he lives the discipleship and configuration stages, which join the study of philosophy and theology with human, spiritual and pastoral formation.", "Lleva el nombre de la Patrona de Puerto Rico, bajo cuyo amparo se forman los futuros sacerdotes de las diócesis de la isla.": "It bears the name of the Patroness of Puerto Rico, under whose protection the future priests of the island’s dioceses are formed.", "Estudios de filosofía (etapa discipular).": "Philosophy studies (discipleship stage).", "Estudios de teología (etapa configuradora).": "Theology studies (configuration stage).", "Experiencias pastorales en parroquias y en la diócesis de origen.": "Pastoral experience in parishes and in the home diocese.", "Ministerios de lector y acólito, y preparación para el diaconado.": "Ministries of lector and acolyte, and preparation for the diaconate.", "Etapas": "Stages", "Discipular y configuradora": "Discipleship and configuration", "Alrededor de seis años": "About six years", "Patrona": "Patroness", "Escuelas de Teología": "Schools of Theology", "Los estudios teológicos de nuestros seminaristas, y de laicos y religiosos que desean profundizar en la fe, se realizan en la Pontificia Universidad Católica de Puerto Rico.": "The theological studies of our seminarians, and of lay people and religious who wish to grow deeper in the faith, take place at the Pontifical Catholic University of Puerto Rico.", "Escuela de Teología": "School of Theology", "PUCPR · Recinto de Ponce": "PUCPR · Ponce Campus", "Es la unidad académica graduada de teología de la Pontificia Universidad Católica de Puerto Rico, adscrita al Colegio de Artes y Humanidades. Sus estatutos fueron aprobados en febrero de 2021 y hoy acoge la formación teológica de los candidatos al sacerdocio.": "It is the graduate theology unit of the Pontifical Catholic University of Puerto Rico, part of the College of Arts and Humanities. Its statutes were approved in February 2021, and today it hosts the theological formation of candidates for the priesthood.", "Ofrece la Maestría en Divinidad, abierta también a religiosos, religiosas y laicos con las credenciales académicas requeridas. Está afiliada a la Facultad de Teología de la Pontificia Universidad Javeriana, afiliación aprobada por el Dicasterio para la Cultura y la Educación.": "It offers the Master of Divinity, also open to religious men and women and lay people with the required academic credentials. It is affiliated with the Faculty of Theology of the Pontifical Javeriana University, an affiliation approved by the Dicastery for Culture and Education.", "Programa": "Program", "Maestría en Divinidad": "Master of Divinity", "Afiliación": "Affiliation", "Facultad de Teología, Pontificia Universidad Javeriana": "Faculty of Theology, Pontifical Javeriana University", "Visitar la Escuela de Teología": "Visit the School of Theology", "Escuela Graduada de Teología y Ministerio (CEDOC)": "Graduate School of Theology and Ministry (CEDOC)", "PUCPR · Recinto Metro": "PUCPR · Metro Campus", "La antigua Universidad Central de Bayamón, fundada por la Orden de Predicadores (dominicos), se integra a la Pontificia Universidad Católica de Puerto Rico como su recinto metropolitano, tras un proceso de transición iniciado en 2025.": "The former Universidad Central de Bayamón, founded by the Order of Preachers (Dominicans), is becoming the metropolitan campus of the Pontifical Catholic University of Puerto Rico, after a transition process that began in 2025.", "Su Escuela Graduada de Teología y Ministerio ofrece maestrías en teología y estudios bíblicos. La Maestría en Divinidad permite, además, una doble titulación con el Bachillerato Canónico en Sagrada Teología (STB) de la Pontificia Universidad Santo Tomás de Aquino (Angelicum) en Roma, para quienes cumplan con 30 créditos en filosofía.": "Its Graduate School of Theology and Ministry offers master’s degrees in theology and biblical studies. The Master of Divinity also allows a double degree with the Canonical Bachelor of Sacred Theology (STB) from the Pontifical University of Saint Thomas Aquinas (Angelicum) in Rome, for those who complete 30 credits in philosophy.", "Programas": "Programs", "Maestría en Divinidad · Maestría en Artes en Teología Pastoral · Maestría en Artes en Estudios Bíblicos": "Master of Divinity · M.A. in Pastoral Theology · M.A. in Biblical Studies", "Teléfono": "Phone", "(787) 786-3030, ext. 2227 y 2031": "(787) 786-3030, ext. 2227 and 2031", "Visitar el Recinto Metro": "Visit the Metro Campus", "Todos sembramos vocaciones": "We all sow vocations", "Padres": "Parents", "Hablen en casa de la vocación como un regalo. Su apertura y su oración son el primer seminario de un hijo o una hija.": "Talk about vocation at home as a gift. Your openness and your prayer are a son’s or daughter’s first seminary.", "Parroquias": "Parishes", "Oren por las vocaciones en la oración de los fieles, inviten a los jóvenes a servir en el altar y organicen una hora santa mensual.": "Pray for vocations in the Prayer of the Faithful, invite young people to serve at the altar and hold a monthly holy hour.", "Escuelas y grupos juveniles": "Schools and youth groups", "Invítennos a compartir con sus estudiantes. Llevamos charlas, testimonios y encuentros de oración.": "Invite us to spend time with your students. We offer talks, testimonies and prayer gatherings.", "Preguntas frecuentes": "Frequently asked questions", "¿Cómo sé si Dios me está llamando?": "How do I know if God is calling me?", "Suele empezar como una inquietud que vuelve una y otra vez, un deseo de entregarte o una pregunta que otros te hacen. No hace falta tener certeza para empezar: basta con estar dispuesto a preguntar.": "It often begins as a restlessness that keeps coming back, a desire to give yourself, or a question others ask you. You do not need certainty to begin: it is enough to be willing to ask.", "¿Hablar con el vicario me compromete a entrar al seminario?": "Does talking with the vicar commit me to entering the seminary?", "No. La conversación es confidencial y sirve para acompañarte. Muchos jóvenes descubren en este proceso que su vocación es el matrimonio, y eso también es un buen fruto.": "No. The conversation is confidential and is there to accompany you. Many young people discover through this process that their vocation is marriage, and that is a good fruit too.", "¿Qué edad hay que tener?": "How old do I have to be?", "Lo habitual es haber terminado la escuela superior. También recibimos a hombres con estudios universitarios o experiencia profesional. Escríbenos y lo conversamos.": "Usually, you should have finished high school. We also welcome men with university studies or professional experience. Write to us and we will talk it over.", "¿Cuánto dura la formación?": "How long is formation?", "Alrededor de ocho años, sumando la etapa propedéutica, los estudios de filosofía y teología y la etapa pastoral.": "About eight years, counting the propaedeutic stage, philosophy and theology studies, and the pastoral stage.", "¿Quién paga los estudios del seminario?": "Who pays for seminary studies?", "La diócesis acompaña económicamente a sus seminaristas, con la ayuda generosa de los fieles. Que lo económico no sea un obstáculo para preguntar.": "The diocese supports its seminarians financially, with the generous help of the faithful. Do not let money keep you from asking.", "Soy mujer y siento un llamado. ¿A quién acudo?": "I am a woman and I feel a call. Whom should I contact?", "Escríbenos igualmente. Te pondremos en contacto con comunidades religiosas y con una religiosa que pueda acompañar tu discernimiento.": "Write to us all the same. We will put you in touch with religious communities and with a sister who can accompany your discernment.", "Da el primer paso": "Take the first step", "Escríbenos con confianza. Tu mensaje llega directamente al Vicario de Vocaciones.": "Write to us with confidence. Your message goes directly to the Vicar for Vocations.", "Correo": "Email", "Redes sociales": "Social media", "Nombre": "Name", "Edad": "Age", "Correo electrónico": "Email", "Parroquia": "Parish", "Me interesa": "I am interested in", "El sacerdocio diocesano": "The diocesan priesthood", "La vida consagrada": "Consecrated life", "Discernir en general": "Discernment in general", "Invitar a la vicaría a mi parroquia o escuela": "Inviting the Office of Vocations to my parish or school", "Mensaje": "Message", "Enviar": "Send", "Recursos para descargar, leer con calma y llevar a la oración. Úsalos solo o con tu director espiritual, en tu parroquia o en tu grupo juvenil.": "Resources to download, read slowly and bring to prayer. Use them on your own or with your spiritual director, in your parish or in your youth group.", "Matrimonio": "Marriage", "Sacerdocio": "Priesthood", "El matrimonio es una vocación a la santidad. Estos materiales ayudan a discernir el llamado a formar una familia cristiana.": "Marriage is a vocation to holiness. These resources help in discerning the call to form a Christian family.", "¿Estoy llamado al matrimonio?": "Am I called to marriage?", "Guía breve de discernimiento para jóvenes y adultos solteros.": "A short discernment guide for young people and single adults.", "Descargar": "Download", "El noviazgo, camino de discernimiento": "Dating as a path of discernment", "Cómo vivir el noviazgo con Dios en el centro y prepararse para el sacramento.": "How to date with God at the center and prepare for the sacrament.", "Preguntas para conversar en pareja": "Questions to talk through as a couple", "Temas para dialogar antes de dar el paso: fe, familia, perdón y proyecto de vida.": "Topics to discuss before taking the step: faith, family, forgiveness and life goals.", "Para quien siente la inquietud de servir a Dios y a su pueblo como sacerdote diocesano en Arecibo.": "For those who feel drawn to serve God and his people as a diocesan priest in Arecibo.", "¿Me llama Dios al sacerdocio?": "Is God calling me to the priesthood?", "Signos de una vocación sacerdotal y primeros pasos para discernirla.": "Signs of a priestly vocation and first steps to discern it.", "El camino al seminario": "The path to the seminary", "Etapas de la formación, requisitos y proceso de admisión en la diócesis.": "Stages of formation, requirements and the admission process in the diocese.", "Diez preguntas para discernir": "Ten questions for discernment", "Un examen sencillo para llevar a la oración y a la dirección espiritual.": "A simple examination to bring to prayer and spiritual direction.", "Para padres de familia": "For parents", "Cómo acompañar a un hijo que piensa en el sacerdocio.": "How to support a son who is thinking about the priesthood.", "Para hombres y mujeres que se sienten llamados a entregarse a Dios en una comunidad religiosa o en otra forma de consagración.": "For men and women who feel called to give themselves to God in a religious community or another form of consecration.", "¿Qué es la vida consagrada?": "What is consecrated life?", "Los votos de pobreza, castidad y obediencia, y las distintas formas de consagración.": "The vows of poverty, chastity and obedience, and the different forms of consecration.", "Comunidades religiosas en la diócesis": "Religious communities in the diocese", "Directorio de comunidades de vida activa y contemplativa presentes en Arecibo.": "Directory of active and contemplative communities present in Arecibo.", "Cómo visitar una comunidad": "How to visit a community", "Qué preguntar y qué observar en una experiencia de \"ven y verás\".": "What to ask and what to notice during a “come and see” visit.", "Documentos de muestra: sube cada PDF a la carpeta material/ con el nombre indicado para activar su descarga.": "Sample documents: upload each PDF to the material/ folder with the name shown to enable its download.", "Obispo: S.E.R. Mons. Alberto Arturo Figueroa Morales": "Bishop: Most Rev. Alberto Arturo Figueroa Morales", "Vicaría de Vocaciones · Preseminario San Juan de Ávila · Ave. Dr. Susoni #168, Hatillo, P.R. 00659 · 787.817.5862": "Office of Vocations · Preseminario San Juan de Ávila · Ave. Dr. Susoni #168, Hatillo, P.R. 00659 · 787.817.5862", "Preseminario en Facebook": "Preseminario on Facebook", "Preseminario en Instagram": "Preseminario on Instagram", "Sitio de la diócesis": "Diocese website", "© 2026 Vicaría de Vocaciones · Diócesis de Arecibo": "© 2026 Office of Vocations · Diocese of Arecibo", "Inicio": "Home", "Escudo de la Diócesis de Arecibo": "Coat of arms of the Diocese of Arecibo", "Principal": "Main", "Redes sociales del Seminario Mayor": "Major Seminary social media", "Vocaciones Arecibo": "Vocations Arecibo"},it:{"La Etapa Propedéutica según la Ratio Fundamentalis":"La Tappa Propedeutica secondo la Ratio Fundamentalis","Cerrar":"Chiudi","La etapa propedéutica según la Ratio Fundamentalis":"La tappa propedeutica secondo la Ratio Fundamentalis","Una etapa necesaria y con identidad propia: un tiempo de discernimiento para decidir si continuar hacia el sacerdocio o emprender otro camino de vida.":"Una tappa necessaria e con una propria identità: un tempo di discernimento per decidere se proseguire verso il sacerdozio o intraprendere un altro cammino di vita.","Sentar una base sólida para la vida espiritual: oración, vida sacramental, Liturgia de las Horas, familiaridad con la Palabra de Dios y tiempos de silencio.":"Porre una base solida per la vita spirituale: preghiera, vita sacramentale, Liturgia delle Ore, familiarità con la Parola di Dio e momenti di silenzio.","Crecer en el conocimiento de sí mismo, como fundamento de la maduración humana y personal.":"Crescere nella conoscenza di sé, come fondamento della maturazione umana e personale.","Un primer acercamiento a la doctrina de la fe a través del Catecismo de la Iglesia Católica, distinto de los estudios filosóficos.":"Un primo approccio alla dottrina della fede attraverso il Catechismo della Chiesa Cattolica, distinto dagli studi filosofici.","Vivir el discernimiento vocacional dentro de la vida comunitaria.":"Vivere il discernimento vocazionale all’interno della vita comunitaria.","Fortalecer la comunión con el obispo, el presbiterio y la Iglesia diocesana.":"Rafforzare la comunione con il vescovo, il presbiterio e la Chiesa diocesana.","Realizarse, en lo posible, separada del Seminario Mayor y con formadores propios; su duración es normalmente de uno a dos años.":"Svolgersi, per quanto possibile, separata dal Seminario Maggiore e con formatori propri; dura normalmente da uno a due anni.","Visitar clerus.va":"Visita clerus.va","Espacio para foto":"Spazio per la foto","El Papa anima a una Iglesia de familias, jóvenes, célibes y consagrados que transmita la fe con caridad.":"Il Papa incoraggia una Chiesa di famiglie, giovani, celibi e consacrati che trasmetta la fede con carità.","Jóvenes, seminaristas y laicos puertorriqueños son enviados como misioneros en el Verano Misionero.":"Giovani, seminaristi e laici portoricani vengono inviati come missionari nell’Estate Missionaria.","El Papa recuerda que la misión de los laicos nace del Bautismo.":"Il Papa ricorda che la missione dei laici nasce dal Battesimo.","Laicado":"Laicato","Discernimiento":"Discernimento","Un adolescente puertorriqueño comparte su interés por la vida religiosa y ayuda a dar a conocer las vocaciones.":"Un adolescente portoricano condivide il suo interesse per la vita religiosa e aiuta a far conoscere le vocazioni.","La alegría de la vida consagrada ante la elección de León XIV, religioso agustino.":"La gioia della vita consacrata per l’elezione di Leone XIV, religioso agostiniano.","Religiosos y religiosas de Puerto Rico celebran juntos el Jubileo Nacional de la Vida Consagrada.":"Religiosi e religiose di Porto Rico celebrano insieme il Giubileo Nazionale della Vita Consacrata.","Matrimonios y sacerdotes de la región se reúnen en la isla para fortalecer la preparación de los novios.":"Coppie e sacerdoti della regione si riuniscono sull’isola per rafforzare la preparazione dei fidanzati.","Recursos de la Iglesia en Puerto Rico para acompañar a los matrimonios y las familias.":"Risorse della Chiesa a Porto Rico per accompagnare le coppie e le famiglie.","Una reflexión sobre cómo cuidar la salud emocional de la pareja con Dios en el centro.":"Una riflessione su come curare la salute emotiva della coppia con Dio al centro.","Un matrimonio con cinco hijos crea recursos para que las familias vivan y transmitan la fe en casa.":"Una coppia con cinque figli crea risorse perché le famiglie vivano e trasmettano la fede in casa.","Los retos actuales de la pastoral familiar y la invitación a descubrir la riqueza del sacramento.":"Le sfide attuali della pastorale familiare e l’invito a scoprire la ricchezza del sacramento.","Un matrimonio propone un camino más largo y profundo para preparar a las parejas al sacramento.":"Una coppia propone un cammino più lungo e profondo per preparare le coppie al sacramento.","La historia de una joven religiosa que hizo sus votos a los 21 años y cuya causa de beatificación avanza.":"La storia di una giovane religiosa che emise i voti a 21 anni e la cui causa di beatificazione va avanti.","Filtrar noticias":"Filtra le notizie","Sacerdotes":"Sacerdoti","Todas":"Tutte","Dieciocho seminaristas dan un paso decisivo hacia el sacerdocio en la Basílica de San Pedro.":"Diciotto seminaristi compiono un passo decisivo verso il sacerdozio nella Basilica di San Pietro.","Las nuevas estadísticas de la Iglesia muestran más sacerdotes y menos seminaristas mayores.":"Le nuove statistiche della Chiesa mostrano più sacerdoti e meno seminaristi maggiori.","Cientos de presbíteros y obispos de España se reúnen para reflexionar sobre el sacerdote en una Iglesia sinodal.":"Centinaia di presbiteri e vescovi in Spagna si riuniscono per riflettere sul sacerdote in una Chiesa sinodale.","Ordenaciones en la Catedral de Bogotá en la víspera del primer domingo de Adviento.":"Ordinazioni nella Cattedrale di Bogotá alla vigilia della prima domenica di Avvento.","Entre los nuevos mártires reconocidos por León XIV hay 34 sacerdotes y cuatro seminaristas.":"Tra i nuovi martiri riconosciuti da Leone XIV ci sono 34 sacerdoti e quattro seminaristi.","La ordenación del nuevo Obispo Coadjutor de Fajardo-Humacao, a la que asistieron nuestros seminaristas.":"L’ordinazione del nuovo Vescovo Coadiutore di Fajardo-Humacao, a cui hanno partecipato i nostri seminaristi.","Un recorrido por la formación de los seminaristas en Puerto Rico.":"Uno sguardo alla formazione dei seminaristi a Porto Rico.","Selección de noticias actualizada el 7 de diciembre de 2026.":"Selezione di notizie aggiornata al 7 dicembre 2026. Gli articoli sono in spagnolo.","Más noticias":"Altre notizie","Leer noticia →":"Leggi la notizia →","Leer las lecturas":"Leggi le letture","La Palabra de Dios para hoy, en EWTN News.":"La Parola di Dio di oggi, su EWTN News (in spagnolo).","Lecturas del día":"Letture del giorno","Noticias de la Iglesia sobre las tres vocaciones: el sacerdocio, el matrimonio y la vida consagrada.":"Notizie della Chiesa sulle tre vocazioni: il sacerdozio, il matrimonio e la vita consacrata.","Noticias":"Notizie","Hoy damos gracias a Dios por los frutos de esta década: siete sacerdotes ordenados para nuestra diócesis y una comunidad de seminaristas que sigue creciendo, y que al cumplirse el aniversario contaba con trece jóvenes en formación.":"Oggi rendiamo grazie a Dio per i frutti di questo decennio: sette sacerdoti ordinati per la nostra diocesi e una comunità di seminaristi in crescita, che al compimento dell’anniversario contava tredici giovani in formazione.","El 19 de diciembre de 2015 se bendijeron las instalaciones de nuestro preseminario diocesano. Aquel día comenzó, bajo el patronato de San José, la obra vocacional de la Diócesis de Arecibo. Durante el episcopado de Mons. Daniel Fernández Torres, el entonces Preseminario San José se convirtió en un espacio diocesano de discernimiento, con el propósito de sembrar una verdadera cultura vocacional sacerdotal.":"Il 19 dicembre 2015 furono benedetti i locali del nostro preseminario diocesano. Quel giorno iniziò, sotto il patrocinio di San Giuseppe, l’opera vocazionale della Diocesi di Arecibo. Durante l’episcopato di Mons. Daniel Fernández Torres, l’allora Preseminario San José divenne uno spazio diocesano di discernimento, con lo scopo di seminare una vera cultura vocazionale sacerdotale.","Retrato atribuido a El Greco":"Ritratto attribuito a El Greco","Ver ubicación en el mapa →":"Vedi la posizione sulla mappa \u2192","Lugar:":"Luogo:","(de 14 años en adelante)":"(dai 14 anni in su)","Encuentro para varones":"Incontro per ragazzi","Seminaristas por año formativo, de 2015 a 2026":"Seminaristi per anno formativo, dal 2015 al 2026","El número indica la cantidad de seminaristas en ese año formativo.":"Il numero indica quanti seminaristi c’erano in quell’anno formativo.","Formación en Puerto Rico":"Formazione a Porto Rico","Formación en España":"Formazione in Spagna","Estadística Vocacional":"Statistica Vocazionale","Licenciatura en Dogmática":"Licenza in Teologia Dogmatica","Licenciatura en Derecho Canónico":"Licenza in Diritto Canonico","Sacerdotes que hicieron licenciaturas en España":"Sacerdoti che hanno conseguito licenze in Spagna","Sacerdotes que hicieron su formación en España":"Sacerdoti formati in Spagna","El Preseminario sirve como lugar de encuentro para los Talleres Vocacionales masculinos y los encuentros vocacionales femeninos. También es la casa formativa diocesana de los seminaristas.":"Il Preseminario è luogo di incontro per i Laboratori Vocazionali maschili e gli incontri vocazionali femminili. È anche la casa formativa diocesana dei seminaristi.","Hoy":"Oggi","El Preseminario pasó a llamarse «Preseminario San Juan de Ávila».":"Il Preseminario prese il nome di «Preseminario San Juan de Ávila».","Agosto de 2022":"Agosto 2022","Además, las casas de formación en Villava y Pamplona acogieron a sacerdotes que realizaron licenciaturas como parte de su formación permanente. Dos sacerdotes formados en el antiguo Seminario Regina Cleri de la Diócesis de Ponce realizaron licenciaturas en Derecho Canónico y Dogmática en España.":"Inoltre, le case di formazione di Villava e Pamplona accolsero sacerdoti che conseguirono licenze come parte della loro formazione permanente. Due sacerdoti formati nell’antico Seminario Regina Cleri della Diocesi di Ponce conseguirono licenze in Diritto Canonico e Teologia Dogmatica in Spagna.","Formación en España. Durante esos años, nuestra diócesis tuvo un tiempo de formación en el Seminario Mayor Diocesano San José, y los seminaristas realizaban su formación académica en la Universidad de Navarra (UNAV). Fruto de ese tiempo han sido ordenados 7 sacerdotes.":"Formazione in Spagna. In quegli anni la nostra diocesi ebbe un periodo di formazione nel Seminario Maggiore Diocesano San José, e i seminaristi svolgevano la formazione accademica presso l’Università di Navarra (UNAV). Frutto di quel tempo sono stati ordinati 7 sacerdoti.","El Preseminario fue bendecido por Mons. Daniel Fernández Torres con el nombre de «Preseminario San José». Comenzó como el lugar donde se ofrecían los Talleres Vocacionales, para luego iniciar la formación en el Seminario Mayor Diocesano San José en Navarra, España.":"Il Preseminario fu benedetto da Mons. Daniel Fernández Torres con il nome di «Preseminario San José». Iniziò come il luogo dove si tenevano i Laboratori Vocazionali, per poi iniziare la formazione nel Seminario Maggiore Diocesano San José in Navarra, Spagna.","Antes de ser elegidas como preseminario, estas instalaciones eran la casa de las Hermanas de la Caridad del Sagrado Corazón de Jesús (Hermanas Corazonistas). Con el tiempo, la casa se fue transformando en lo que hoy es el Preseminario de la Diócesis de Arecibo.":"Prima di essere scelti come preseminario, questi locali erano la casa delle Suore della Carità del Sacro Cuore di Gesù (Suore Corazoniste). Con il tempo la casa si è trasformata in quello che oggi è il Preseminario della Diocesi di Arecibo.","Antes de 2015":"Prima del 2015","Fruto de estos 10 años, nuestra diócesis ha sido bendecida con 7 sacerdotes y, al cumplirse el aniversario, contaba con 13 seminaristas.":"Come frutto di questi 10 anni, la nostra diocesi è stata benedetta con 7 sacerdoti e, al compimento dell’anniversario, contava 13 seminaristi.","El 19 de diciembre de 2015 se bendijeron las instalaciones de nuestro preseminario diocesano y comenzó la obra vocacional diocesana bajo el patronato de San José. Durante el episcopado de Mons. Daniel Fernández Torres, el Preseminario San José se convirtió en un espacio diocesano de discernimiento con el fin de comenzar una cultura vocacional sacerdotal.":"Il 19 dicembre 2015 furono benedetti i locali del nostro preseminario diocesano e iniziò l’opera vocazionale diocesana sotto il patrocinio di San Giuseppe. Durante l’episcopato di Mons. Daniel Fernández Torres, il Preseminario San José divenne uno spazio diocesano di discernimento con lo scopo di avviare una cultura vocazionale sacerdotale.","años del Preseminario":"anni del Preseminario","Lugar: Colegio Nuestra Señora del Carmen, Hatillo.":"Luogo: Colegio Nuestra Señora del Carmen, Hatillo.","Segundo sábado de cada mes, de 8:00 a. m. a 1:00 p. m.":"Secondo sabato di ogni mese, dalle 8:00 alle 13:00","Encuentro vocacional femenino":"Incontro vocazionale femminile","Cuarto sábado de cada mes, de 8:00 a. m. a 12:00 p. m.":"Quarto sabato di ogni mese, dalle 8:00 alle 12:00","Encuentros para jóvenes":"Incontri per i giovani","El Preseminario San Juan de Ávila es el espacio de la Vicaría de Vocaciones donde los jóvenes de la Diócesis de Arecibo dan sus primeros pasos de discernimiento, con oración, formación, dirección espiritual y convivencia con los seminaristas.":"Il Preseminario San Juan de Ávila è lo spazio dell’Ufficio per le Vocazioni dove i giovani della Diocesi di Arecibo muovono i primi passi nel discernimento, con preghiera, formazione, direzione spirituale e convivenza con i seminaristi.","Historia del Preseminario":"Storia del Preseminario","Del clero secular español desde 1946":"Del clero secolare spagnolo dal 1946","7 de octubre de 2012, por el Papa Benedicto XVI; primer sacerdote diocesano con este título":"7 ottobre 2012, da Papa Benedetto XVI; primo sacerdote diocesano con questo titolo","Doctor de la Iglesia":"Dottore della Chiesa","10 de mayo":"10 maggio","Fiesta":"Festa","Papa San Pablo VI":"Papa San Paolo VI","31 de mayo de 1970":"31 maggio 1970","Canonización":"Canonizzazione","Papa León XIII":"Papa Leone XIII","4 de abril de 1894":"4 aprile 1894","Beatificación":"Beatificazione","Fue consejero de santos como Teresa de Jesús, Juan de Dios y Francisco de Borja. Por su vida entregada al ministerio y su amor a la Eucaristía, es modelo para todo sacerdote diocesano y para quienes se preparan para serlo.":"Fu consigliere di santi come Teresa di Gesù, Giovanni di Dio e Francesco Borgia. Per la sua vita donata al ministero e il suo amore per l’Eucaristia, è modello per ogni sacerdote diocesano e per chi si prepara a diventarlo.","Sacerdote diocesano español, nacido hacia 1499 o 1500 en Almodóvar del Campo y fallecido el 10 de mayo de 1569 en Montilla. Conocido como el «Maestro Ávila», fue un gran predicador y director de almas en Andalucía, fundó colegios y una universidad, y su enseñanza sobre la formación de los sacerdotes influyó en el Concilio de Trento.":"Sacerdote diocesano spagnolo, nato verso il 1499 o 1500 ad Almodóvar del Campo e morto il 10 maggio 1569 a Montilla. Conosciuto come il «Maestro Avila», fu un grande predicatore e direttore di anime in Andalusia, fondò collegi e un’università, e il suo insegnamento sulla formazione dei sacerdoti influì sul Concilio di Trento.","San Juan de Ávila":"San Giovanni d’Avila","Nuestro patrono":"Il nostro patrono","San Juan de Ávila, presbítero y Doctor de la Iglesia":"San Giovanni d’Avila, presbitero e Dottore della Chiesa","Casa de discernimiento de la Diócesis de Arecibo para los jóvenes que se preguntan si Dios los llama al sacerdocio.":"Casa di discernimento della Diocesi di Arecibo per i giovani che si chiedono se Dio li chiama al sacerdozio.","Preseminario":"Preseminario","Orden de Predicadores (dominicos)":"Ordine dei Predicatori (domenicani)","Tradición":"Tradizione","Facultad de Teología, Pontificia Universidad Santo Tomás de Aquino (Angelicum), Roma: doble titulación con el STB":"Facoltà di Teologia, Pontificia Università San Tommaso d’Aquino (Angelicum), Roma: doppio titolo con lo STB","Vínculo académico":"Legame accademico","Association of Theological Schools (ATS) en EE. UU. y Canadá":"Association of Theological Schools (ATS) negli Stati Uniti e in Canada","Acreditación":"Accreditamento",", ext. 2227 y 2031":", int. 2227 e 2031","Visitar la EGTM":"Visita la EGTM","Dirección":"Indirizzo","Secretaría":"Segreteria","Director":"Direttore","Movimiento de Retiros Parroquiales Juan XXIII":"Movimento di Ritiri Parrocchiali Giovanni XXIII","Equipos de Nuestra Señora":"Équipes Notre-Dame","El matrimonio es una vocación a la santidad: un camino para amar y servir a Dios formando una familia cristiana.":"Il matrimonio è una vocazione alla santità: un cammino per amare e servire Dio formando una famiglia cristiana.","Movimiento Familia de Jesús":"Movimento Famiglia di Gesù","Movimientos que acompañan matrimonios en nuestra diócesis":"Movimenti che accompagnano le coppie sposate nella nostra diocesi","Escríbele":"Scrivigli","Como Promotor Vocacional de la diócesis, acompaña a los jóvenes que se preguntan por su vocación y da a conocer la vocación sacerdotal en parroquias, escuelas y grupos juveniles. Puedes escribirle o llamarle con toda confianza.":"Come Promotore Vocazionale della diocesi, accompagna i giovani che si interrogano sulla propria vocazione e fa conoscere la vocazione sacerdotale in parrocchie, scuole e gruppi giovanili. Puoi scrivergli o chiamarlo con fiducia.","P. Ernest Cruz Córdoba":"P. Ernest Cruz Córdoba","Promotor Vocacional":"Promotore Vocazionale","La Diócesis de Arecibo fue erigida en 1960 y abarca los municipios de Isabela, Quebradillas, Camuy, Hatillo, Arecibo, Barceloneta, Florida, Manatí, Vega Baja, Vega Alta, Lares, Utuado, Ciales, Morovis, Corozal y Orocovis. Su obispo es S.E.R. Mons. Alberto Arturo Figueroa Morales.":"La Diocesi di Arecibo è stata eretta nel 1960 e comprende i comuni di Isabela, Quebradillas, Camuy, Hatillo, Arecibo, Barceloneta, Florida, Manatí, Vega Baja, Vega Alta, Lares, Utuado, Ciales, Morovis, Corozal e Orocovis. Il suo vescovo è S.E. Mons. Alberto Arturo Figueroa Morales.","Nuestra diócesis":"La nostra diocesi","Promoción de la oración diocesana y parroquial por los futuros sacerdotes.":"Promozione della preghiera diocesana e parrocchiale per i futuri sacerdoti.","Cercanía con los seminaristas de la diócesis durante toda su formación.":"Vicinanza ai seminaristi della diocesi durante tutta la loro formazione.","Seguimiento de los seminaristas":"Accompagnamento dei seminaristi","Charlas, testimonios y encuentros de oración con jóvenes y familias.":"Conferenze, testimonianze e incontri di preghiera con giovani e famiglie.","Visitas a parroquias y escuelas":"Visite a parrocchie e scuole","Encuentros de oración, formación y convivencia, primer paso hacia el seminario.":"Incontri di preghiera, formazione e convivenza, primo passo verso il seminario.","Conversaciones de discernimiento con quien se pregunta por su vocación.":"Colloqui di discernimento con chi si interroga sulla propria vocazione.","Acompañamiento personal":"Accompagnamento personale","Nuestra sede es el Preseminario San Juan de Ávila, en Hatillo, casa donde se reúnen los jóvenes que inician su discernimiento y desde donde se coordina la pastoral vocacional de la diócesis.":"La nostra sede è il Preseminario San Juan de Ávila, a Hatillo, casa dove si riuniscono i giovani che iniziano il discernimento e da cui si coordina la pastorale vocazionale della diocesi.","Trabajamos junto a las parroquias, las familias, las escuelas y los movimientos de la diócesis, convencidos de que toda la comunidad cristiana está llamada a orar por las vocaciones y a sembrarlas.":"Lavoriamo insieme alle parrocchie, alle famiglie, alle scuole e ai movimenti della diocesi, convinti che tutta la comunità cristiana sia chiamata a pregare per le vocazioni e a seminarle.","Por encargo del Obispo de Arecibo, la Vicaría ayuda a los jóvenes a descubrir el llamado que Dios hace a cada uno y acompaña de cerca a quienes sienten la inquietud de entregar su vida como sacerdotes diocesanos o como consagrados.":"Su mandato del Vescovo di Arecibo, l’Ufficio aiuta i giovani a scoprire la chiamata che Dio rivolge a ciascuno e accompagna da vicino chi sente il desiderio di donare la propria vita come sacerdote diocesano o come consacrato.","Nuestra misión":"La nostra missione","La Vicaría de Vocaciones es el servicio de la Diócesis de Arecibo dedicado a promover, acompañar y cuidar las vocaciones al sacerdocio y a la vida consagrada.":"L’Ufficio per le Vocazioni è il servizio della Diocesi di Arecibo dedicato a promuovere, accompagnare e custodire le vocazioni al sacerdozio e alla vita consacrata.","Quiénes somos":"Chi siamo","Comunidades religiosas presentes en nuestra diócesis":"Comunità religiose presenti nella nostra diocesi","Esclavos de la Eucaristía y de la Santísima Virgen María":"Schiavi dell’Eucaristia e della Santissima Vergine Maria","Hogar Santa María Eufrasia":"Casa Santa Maria Eufrasia","Hermanas de la Divina Providencia":"Suore della Divina Provvidenza","Siervas de María":"Serve di Maria","Esclavas de la Eucaristía y de la Madre de Dios":"Ancelle dell’Eucaristia e della Madre di Dio","Monasterio Madre de Dios":"Monastero Madre di Dio","Comunidad Misionera de Villaregia":"Comunità Missionaria di Villaregia","Vida Consagrada":"Vita Consacrata","Vicaría de Vocaciones": "Ufficio per le Vocazioni", "Diócesis de Arecibo": "Diocesi di Arecibo", "Discernir": "Discernere", "Oración": "Preghiera", "Seminario": "Seminario", "Preguntas": "Domande", "Material": "Materiale", "Contacto": "Contatti", "«Ven y verás»": "«Vieni e vedi»", "Juan 1, 39": "Giovanni 1, 39", "Dios tiene un plan para tu vida. La Vicaría de Vocaciones de la Diócesis de Arecibo te acompaña a escucharlo, con calma y sin presiones, ya sea al sacerdocio, a la vida consagrada o al matrimonio.": "Dio ha un progetto per la tua vita. L’Ufficio per le Vocazioni della Diocesi di Arecibo ti accompagna nell’ascoltarlo, con calma e senza pressioni, che sia al sacerdozio, alla vita consacrata o al matrimonio.", "Habla con nosotros": "Parla con noi", "Cómo discernir": "Come discernere", "Discernir es aprender a reconocer la voz de Dios. No se hace solo ni de prisa.": "Discernere è imparare a riconoscere la voce di Dio. Non si fa da soli né in fretta.", "Ora cada día": "Prega ogni giorno", "Dedica un tiempo fijo al silencio, a la Palabra y, si puedes, a la Liturgia de las Horas o a la adoración eucarística.": "Dedica un tempo fisso al silenzio, alla Parola e, se puoi, alla Liturgia delle Ore o all’adorazione eucaristica.", "Vive los sacramentos": "Vivi i sacramenti", "La Misa dominical y la confesión frecuente ordenan el corazón y te disponen a escuchar.": "La Messa domenicale e la confessione frequente mettono ordine nel cuore e ti dispongono all’ascolto.", "Busca un guía": "Cerca una guida", "Un sacerdote o director espiritual te ayuda a leer lo que vas sintiendo y a no caminar a ciegas.": "Un sacerdote o un direttore spirituale ti aiuta a leggere ciò che senti e a non camminare alla cieca.", "Da un paso concreto": "Fai un passo concreto", "Escríbenos, participa en un retiro vocacional o visita el seminario. Preguntar no te compromete.": "Scrivici, partecipa a un ritiro vocazionale o visita il seminario. Chiedere non ti impegna.", "Caminos de vocación": "Cammini vocazionali", "Todos estamos llamados a la santidad. Cada vocación es una forma concreta de amar.": "Tutti siamo chiamati alla santità. Ogni vocazione è un modo concreto di amare.", "Sacerdocio diocesano": "Sacerdozio diocesano", "El sacerdote diocesano sirve al pueblo de Dios en una diócesis concreta, junto a su obispo: celebra los sacramentos, predica la Palabra y acompaña a las familias de nuestras parroquias del norte de Puerto Rico.": "Il sacerdote diocesano serve il popolo di Dio in una diocesi concreta, insieme al suo vescovo: celebra i sacramenti, predica la Parola e accompagna le famiglie delle nostre parrocchie del nord di Porto Rico.", "Conoce el seminario →": "Scopri il seminario →", "Vida consagrada": "Vita consacrata", "Religiosos y religiosas entregan su vida a Dios mediante los votos de pobreza, castidad y obediencia, en comunidades de vida activa o contemplativa. Te ayudamos a conocer las comunidades presentes en la diócesis.": "Religiosi e religiose donano la loro vita a Dio con i voti di povertà, castità e obbedienza, in comunità di vita attiva o contemplativa. Ti aiutiamo a conoscere le comunità presenti in diocesi.", "Pide orientación →": "Chiedi un orientamento →", "Matrimonio y vida laical": "Matrimonio e vita laicale", "El matrimonio es también una vocación: un camino de santidad en la familia. Discernir bien es igualmente importante para quien se siente llamado a formar un hogar.": "Anche il matrimonio è una vocazione: un cammino di santità nella famiglia. Discernere bene è altrettanto importante per chi si sente chiamato a formare una famiglia.", "Escríbenos →": "Scrivici →", "Oración por las vocaciones": "Preghiera per le vocazioni", "Señor Jesús, Buen Pastor,": "Signore Gesù, Buon Pastore,", "que llamaste a tus apóstoles a orillas del mar,": "che hai chiamato i tuoi apostoli in riva al mare,", "llama hoy a jóvenes de nuestra Diócesis de Arecibo": "chiama oggi giovani della nostra Diocesi di Arecibo", "a seguirte como sacerdotes, consagrados y esposos fieles.": "a seguirti come sacerdoti, consacrati e sposi fedeli.", "Dales un corazón valiente para escuchar": "Dona loro un cuore coraggioso per ascoltare", "y generoso para responder.": "e generoso per rispondere.", "Por intercesión de San Felipe Apóstol": "Per intercessione di San Filippo Apostolo", "y de la Virgen María, Madre de la Divina Providencia.": "e della Vergine Maria, Madre della Divina Provvidenza.", "Amén.": "Amen.", "El camino al sacerdocio": "Il cammino verso il sacerdozio", "Los seminaristas de la Diócesis de Arecibo se forman en el Seminario Propedéutico Interdiocesano San Pablo VI, en Naranjito, y en el Seminario Mayor Interdiocesano María, Madre de la Divina Providencia, en Ponce, según las etapas que propone la Iglesia.": "I seminaristi della Diocesi di Arecibo si formano nel Seminario Propedeutico Interdiocesano San Paolo VI, a Naranjito, e nel Seminario Maggiore Interdiocesano Maria, Madre della Divina Provvidenza, a Ponce, secondo le tappe proposte dalla Chiesa.", "Talleres Vocacionales": "Laboratori Vocazionali", "El primer paso para discernir la vocación: encuentros de oración, formación y convivencia para conocer el llamado de Dios.": "Il primo passo per discernere la vocazione: incontri di preghiera, formazione e convivenza per conoscere la chiamata di Dio.", "Propedéutica": "Propedeutica", "Un año de base: oración, vida comunitaria y conocimiento de uno mismo.": "Un anno di base: preghiera, vita comunitaria e conoscenza di sé.", "Discipular": "Discepolare", "Estudios de filosofía y crecimiento como discípulo de Cristo.": "Studi di filosofia e crescita come discepolo di Cristo.", "Configuradora": "Configurativa", "Estudios de teología; el seminarista se configura con Cristo Pastor.": "Studi di teologia; il seminarista si configura a Cristo Pastore.", "Pastoral": "Pastorale", "Servicio en parroquia, ordenación diaconal y, luego, sacerdotal.": "Servizio in parrocchia, ordinazione diaconale e poi sacerdotale.", "Requisitos generales para iniciar el proceso: ser varón católico, bautizado y confirmado, con al menos la escuela superior terminada y una vida de fe activa en su parroquia. Cada caso se conversa personalmente con el vicario.": "Requisiti generali per iniziare il percorso: essere un uomo cattolico, battezzato e cresimato, con almeno il diploma di scuola superiore e una vita di fede attiva nella propria parrocchia. Ogni caso si valuta personalmente con il vicario.", "Santa Sede · Ciudad del Vaticano": "Santa Sede · Città del Vaticano", "Dicasterio": "Dicastero", "para el Clero": "per il Clero", "Es el organismo de la Curia Romana que acompaña, en nombre del Papa, todo lo relacionado con los sacerdotes y diáconos diocesanos: su vida, su ministerio y su formación.": "È l’organismo della Curia Romana che segue, a nome del Papa, tutto ciò che riguarda i sacerdoti e i diaconi diocesani: la loro vita, il loro ministero e la loro formazione.", "Ayuda a los obispos en la pastoral vocacional y en la buena marcha de los seminarios, y aprueba la erección de los seminarios interdiocesanos, como los de Puerto Rico. Sus documentos orientan la formación que reciben nuestros seminaristas.": "Aiuta i vescovi nella pastorale vocazionale e nel buon andamento dei seminari, e approva l’erezione dei seminari interdiocesani, come quelli di Porto Rico. I suoi documenti orientano la formazione dei nostri seminaristi.", "Visitar vatican.va": "Visita vatican.va", "Documentos sobre la formación sacerdotal": "Documenti sulla formazione sacerdotale", "Pastores Dabo Vobis": "Pastores Dabo Vobis", "(Os daré pastores)": "(Vi darò pastori)", "San Juan Pablo II · 25 de marzo de 1992": "San Giovanni Paolo II · 25 marzo 1992", "Ratio Fundamentalis Institutionis Sacerdotalis": "Ratio Fundamentalis Institutionis Sacerdotalis", "(Plan Fundamental de la Formación Sacerdotal)": "(Norme Fondamentali per la Formazione Sacerdotale)", "El Don de la Vocación Presbiteral · 8 de diciembre de 2016 (PDF)": "Il Dono della Vocazione Presbiterale · 8 dicembre 2016 (PDF, in spagnolo)", "Palabras del Santo Padre a los futuros sacerdotes": "Parole del Santo Padre ai futuri sacerdoti", "Carta de León XIV al Seminario Mayor «San Carlos y San Marcelo» de Trujillo": "Lettera di Leone XIV al Seminario Maggiore «San Carlos y San Marcelo» di Trujillo", "Con ocasión de los 400 años de su fundación · 4 de noviembre de 2025": "In occasione dei 400 anni dalla fondazione · 4 novembre 2025", "Seminario Propedéutico Interdiocesano": "Seminario Propedeutico Interdiocesano", "San Pablo VI": "San Paolo VI", "Es la primera casa del seminarista después de los Talleres Vocacionales. Aquí comienza la etapa propedéutica, un tiempo para echar raíces: aprender a orar, a vivir en comunidad y a conocerse a sí mismo antes de iniciar los estudios eclesiásticos.": "È la prima casa del seminarista dopo i Laboratori Vocazionali. Qui inizia la tappa propedeutica, un tempo per mettere radici: imparare a pregare, a vivere in comunità e a conoscere se stessi prima di iniziare gli studi ecclesiastici.", "Lo comparten jóvenes de varias diócesis de Puerto Rico, lo que ayuda a vivir desde el principio la comunión de la Iglesia en la isla.": "Lo condividono giovani di diverse diocesi di Porto Rico, il che aiuta a vivere fin dall’inizio la comunione della Chiesa nell’isola.", "Vida de oración diaria: Misa, Liturgia de las Horas y adoración.": "Vita di preghiera quotidiana: Messa, Liturgia delle Ore e adorazione.", "Acompañamiento espiritual y formación humana.": "Accompagnamento spirituale e formazione umana.", "Introducción a la Sagrada Escritura y al Catecismo.": "Introduzione alla Sacra Scrittura e al Catechismo.", "Vida comunitaria, trabajo y servicio pastoral sencillo.": "Vita comunitaria, lavoro e semplice servizio pastorale.", "Etapa": "Tappa", "Duración": "Durata", "Generalmente un año": "Generalmente un anno", "Patrono": "Patrono", "Seminario Mayor Interdiocesano": "Seminario Maggiore Interdiocesano", "María, Madre de la Divina Providencia": "Maria, Madre della Divina Provvidenza", "Al terminar el propedéutico, el seminarista continúa su formación en el Seminario Mayor. Allí vive las etapas discipular y configuradora, que integran los estudios de filosofía y teología con la formación humana, espiritual y pastoral.": "Terminato il propedeutico, il seminarista prosegue la formazione nel Seminario Maggiore. Lì vive le tappe discepolare e configurativa, che uniscono gli studi di filosofia e teologia alla formazione umana, spirituale e pastorale.", "Lleva el nombre de la Patrona de Puerto Rico, bajo cuyo amparo se forman los futuros sacerdotes de las diócesis de la isla.": "Porta il nome della Patrona di Porto Rico, sotto la cui protezione si formano i futuri sacerdoti delle diocesi dell’isola.", "Estudios de filosofía (etapa discipular).": "Studi di filosofia (tappa discepolare).", "Estudios de teología (etapa configuradora).": "Studi di teologia (tappa configurativa).", "Experiencias pastorales en parroquias y en la diócesis de origen.": "Esperienze pastorali in parrocchia e nella diocesi di origine.", "Ministerios de lector y acólito, y preparación para el diaconado.": "Ministeri di lettore e accolito, e preparazione al diaconato.", "Etapas": "Tappe", "Discipular y configuradora": "Discepolare e configurativa", "Alrededor de seis años": "Circa sei anni", "Patrona": "Patrona", "Escuelas de Teología": "Scuole di Teologia", "Los estudios teológicos de nuestros seminaristas, y de laicos y religiosos que desean profundizar en la fe, se realizan en la Pontificia Universidad Católica de Puerto Rico.": "Gli studi teologici dei nostri seminaristi, e di laici e religiosi che desiderano approfondire la fede, si svolgono presso la Pontificia Università Cattolica di Porto Rico.", "Escuela de Teología": "Scuola di Teologia", "PUCPR · Recinto de Ponce": "PUCPR · Campus di Ponce", "Es la unidad académica graduada de teología de la Pontificia Universidad Católica de Puerto Rico, adscrita al Colegio de Artes y Humanidades. Sus estatutos fueron aprobados en febrero de 2021 y hoy acoge la formación teológica de los candidatos al sacerdocio.": "È l’unità accademica post-laurea di teologia della Pontificia Università Cattolica di Porto Rico, afferente al Collegio di Arti e Discipline Umanistiche. I suoi statuti sono stati approvati nel febbraio 2021 e oggi accoglie la formazione teologica dei candidati al sacerdozio.", "Ofrece la Maestría en Divinidad, abierta también a religiosos, religiosas y laicos con las credenciales académicas requeridas. Está afiliada a la Facultad de Teología de la Pontificia Universidad Javeriana, afiliación aprobada por el Dicasterio para la Cultura y la Educación.": "Offre il Master in Divinità, aperto anche a religiosi, religiose e laici con i titoli accademici richiesti. È affiliata alla Facoltà di Teologia della Pontificia Università Javeriana, affiliazione approvata dal Dicastero per la Cultura e l’Educazione.", "Programa": "Programma", "Maestría en Divinidad": "Master in Divinità", "Afiliación": "Affiliazione", "Facultad de Teología, Pontificia Universidad Javeriana": "Facoltà di Teologia, Pontificia Università Javeriana", "Visitar la Escuela de Teología": "Visita la Scuola di Teologia", "Escuela Graduada de Teología y Ministerio (CEDOC)": "Scuola Superiore di Teologia e Ministero (CEDOC)", "PUCPR · Recinto Metro": "PUCPR · Campus Metro", "La antigua Universidad Central de Bayamón, fundada por la Orden de Predicadores (dominicos), se integra a la Pontificia Universidad Católica de Puerto Rico como su recinto metropolitano, tras un proceso de transición iniciado en 2025.": "L’antica Universidad Central de Bayamón, fondata dall’Ordine dei Predicatori (domenicani), si integra nella Pontificia Università Cattolica di Porto Rico come suo campus metropolitano, dopo un processo di transizione iniziato nel 2025.", "Su Escuela Graduada de Teología y Ministerio ofrece maestrías en teología y estudios bíblicos. La Maestría en Divinidad permite, además, una doble titulación con el Bachillerato Canónico en Sagrada Teología (STB) de la Pontificia Universidad Santo Tomás de Aquino (Angelicum) en Roma, para quienes cumplan con 30 créditos en filosofía.": "La sua Scuola Superiore di Teologia e Ministero offre master in teologia e studi biblici. Il Master in Divinità permette inoltre un doppio titolo con il Baccalaureato Canonico in Sacra Teologia (STB) della Pontificia Università San Tommaso d’Aquino (Angelicum) a Roma, per chi completa 30 crediti in filosofia.", "Programas": "Programmi", "Maestría en Divinidad · Maestría en Artes en Teología Pastoral · Maestría en Artes en Estudios Bíblicos": "Master in Divinità · Master in Teologia Pastorale · Master in Studi Biblici", "Teléfono": "Telefono", "(787) 786-3030, ext. 2227 y 2031": "(787) 786-3030, int. 2227 e 2031", "Visitar el Recinto Metro": "Visita il Campus Metro", "Todos sembramos vocaciones": "Tutti seminiamo vocazioni", "Padres": "Genitori", "Hablen en casa de la vocación como un regalo. Su apertura y su oración son el primer seminario de un hijo o una hija.": "Parlate in casa della vocazione come di un dono. La vostra apertura e la vostra preghiera sono il primo seminario di un figlio o di una figlia.", "Parroquias": "Parrocchie", "Oren por las vocaciones en la oración de los fieles, inviten a los jóvenes a servir en el altar y organicen una hora santa mensual.": "Pregate per le vocazioni nella preghiera dei fedeli, invitate i giovani a servire all’altare e organizzate un’ora santa mensile.", "Escuelas y grupos juveniles": "Scuole e gruppi giovanili", "Invítennos a compartir con sus estudiantes. Llevamos charlas, testimonios y encuentros de oración.": "Invitateci a incontrare i vostri studenti. Portiamo conferenze, testimonianze e incontri di preghiera.", "Preguntas frecuentes": "Domande frequenti", "¿Cómo sé si Dios me está llamando?": "Come so se Dio mi sta chiamando?", "Suele empezar como una inquietud que vuelve una y otra vez, un deseo de entregarte o una pregunta que otros te hacen. No hace falta tener certeza para empezar: basta con estar dispuesto a preguntar.": "Di solito comincia come un’inquietudine che ritorna, un desiderio di donarti o una domanda che altri ti fanno. Non serve avere certezze per iniziare: basta essere disposti a chiedere.", "¿Hablar con el vicario me compromete a entrar al seminario?": "Parlare con il vicario mi impegna a entrare in seminario?", "No. La conversación es confidencial y sirve para acompañarte. Muchos jóvenes descubren en este proceso que su vocación es el matrimonio, y eso también es un buen fruto.": "No. Il colloquio è riservato e serve ad accompagnarti. Molti giovani scoprono in questo percorso che la loro vocazione è il matrimonio, e anche questo è un buon frutto.", "¿Qué edad hay que tener?": "Quanti anni bisogna avere?", "Lo habitual es haber terminado la escuela superior. También recibimos a hombres con estudios universitarios o experiencia profesional. Escríbenos y lo conversamos.": "Di solito occorre aver terminato la scuola superiore. Accogliamo anche uomini con studi universitari o esperienza professionale. Scrivici e ne parliamo.", "¿Cuánto dura la formación?": "Quanto dura la formazione?", "Alrededor de ocho años, sumando la etapa propedéutica, los estudios de filosofía y teología y la etapa pastoral.": "Circa otto anni, sommando la tappa propedeutica, gli studi di filosofia e teologia e la tappa pastorale.", "¿Quién paga los estudios del seminario?": "Chi paga gli studi in seminario?", "La diócesis acompaña económicamente a sus seminaristas, con la ayuda generosa de los fieles. Que lo económico no sea un obstáculo para preguntar.": "La diocesi sostiene economicamente i suoi seminaristi, con l’aiuto generoso dei fedeli. Che l’aspetto economico non sia un ostacolo per chiedere.", "Soy mujer y siento un llamado. ¿A quién acudo?": "Sono una donna e sento una chiamata. A chi mi rivolgo?", "Escríbenos igualmente. Te pondremos en contacto con comunidades religiosas y con una religiosa que pueda acompañar tu discernimiento.": "Scrivici comunque. Ti metteremo in contatto con comunità religiose e con una religiosa che possa accompagnare il tuo discernimento.", "Da el primer paso": "Fai il primo passo", "Escríbenos con confianza. Tu mensaje llega directamente al Vicario de Vocaciones.": "Scrivici con fiducia. Il tuo messaggio arriva direttamente al Vicario per le Vocazioni.", "Correo": "Email", "Redes sociales": "Social network", "Nombre": "Nome", "Edad": "Età", "Correo electrónico": "Email", "Parroquia": "Parrocchia", "Me interesa": "Mi interessa", "El sacerdocio diocesano": "Il sacerdozio diocesano", "La vida consagrada": "La vita consacrata", "Discernir en general": "Il discernimento in generale", "Invitar a la vicaría a mi parroquia o escuela": "Invitare l’Ufficio per le Vocazioni nella mia parrocchia o scuola", "Mensaje": "Messaggio", "Enviar": "Invia", "Recursos para descargar, leer con calma y llevar a la oración. Úsalos solo o con tu director espiritual, en tu parroquia o en tu grupo juvenil.": "Risorse da scaricare, leggere con calma e portare nella preghiera. Usale da solo o con il tuo direttore spirituale, in parrocchia o nel tuo gruppo giovanile.", "Matrimonio": "Matrimonio", "Sacerdocio": "Sacerdozio", "El matrimonio es una vocación a la santidad. Estos materiales ayudan a discernir el llamado a formar una familia cristiana.": "Il matrimonio è una vocazione alla santità. Questi materiali aiutano a discernere la chiamata a formare una famiglia cristiana.", "¿Estoy llamado al matrimonio?": "Sono chiamato al matrimonio?", "Guía breve de discernimiento para jóvenes y adultos solteros.": "Breve guida al discernimento per giovani e adulti non sposati.", "Descargar": "Scarica", "El noviazgo, camino de discernimiento": "Il fidanzamento, cammino di discernimento", "Cómo vivir el noviazgo con Dios en el centro y prepararse para el sacramento.": "Come vivere il fidanzamento con Dio al centro e prepararsi al sacramento.", "Preguntas para conversar en pareja": "Domande per dialogare in coppia", "Temas para dialogar antes de dar el paso: fe, familia, perdón y proyecto de vida.": "Temi da affrontare prima di fare il passo: fede, famiglia, perdono e progetto di vita.", "Para quien siente la inquietud de servir a Dios y a su pueblo como sacerdote diocesano en Arecibo.": "Per chi sente il desiderio di servire Dio e il suo popolo come sacerdote diocesano ad Arecibo.", "¿Me llama Dios al sacerdocio?": "Dio mi chiama al sacerdozio?", "Signos de una vocación sacerdotal y primeros pasos para discernirla.": "Segni di una vocazione sacerdotale e primi passi per discernerla.", "El camino al seminario": "Il cammino verso il seminario", "Etapas de la formación, requisitos y proceso de admisión en la diócesis.": "Tappe della formazione, requisiti e processo di ammissione in diocesi.", "Diez preguntas para discernir": "Dieci domande per discernere", "Un examen sencillo para llevar a la oración y a la dirección espiritual.": "Un semplice esame da portare nella preghiera e nella direzione spirituale.", "Para padres de familia": "Per i genitori", "Cómo acompañar a un hijo que piensa en el sacerdocio.": "Come accompagnare un figlio che pensa al sacerdozio.", "Para hombres y mujeres que se sienten llamados a entregarse a Dios en una comunidad religiosa o en otra forma de consagración.": "Per uomini e donne che si sentono chiamati a donarsi a Dio in una comunità religiosa o in un’altra forma di consacrazione.", "¿Qué es la vida consagrada?": "Che cos’è la vita consacrata?", "Los votos de pobreza, castidad y obediencia, y las distintas formas de consagración.": "I voti di povertà, castità e obbedienza, e le diverse forme di consacrazione.", "Comunidades religiosas en la diócesis": "Comunità religiose in diocesi", "Directorio de comunidades de vida activa y contemplativa presentes en Arecibo.": "Elenco delle comunità di vita attiva e contemplativa presenti ad Arecibo.", "Cómo visitar una comunidad": "Come visitare una comunità", "Qué preguntar y qué observar en una experiencia de \"ven y verás\".": "Cosa chiedere e cosa osservare in un’esperienza di «vieni e vedi».", "Documentos de muestra: sube cada PDF a la carpeta material/ con el nombre indicado para activar su descarga.": "Documenti di esempio: carica ogni PDF nella cartella material/ con il nome indicato per attivarne il download.", "Obispo: S.E.R. Mons. Alberto Arturo Figueroa Morales": "Vescovo: S.E. Mons. Alberto Arturo Figueroa Morales", "Vicaría de Vocaciones · Preseminario San Juan de Ávila · Ave. Dr. Susoni #168, Hatillo, P.R. 00659 · 787.817.5862": "Ufficio per le Vocazioni · Preseminario San Juan de Ávila · Ave. Dr. Susoni #168, Hatillo, P.R. 00659 · 787.817.5862", "Preseminario en Facebook": "Preseminario su Facebook", "Preseminario en Instagram": "Preseminario su Instagram", "Sitio de la diócesis": "Sito della diocesi", "© 2026 Vicaría de Vocaciones · Diócesis de Arecibo": "© 2026 Ufficio per le Vocazioni · Diocesi di Arecibo", "Inicio": "Home", "Escudo de la Diócesis de Arecibo": "Stemma della Diocesi di Arecibo", "Principal": "Principale", "Redes sociales del Seminario Mayor": "Social network del Seminario Maggiore"}};
+  const TITLE={es:'Vocaciones Arecibo',en:'Vocations Arecibo',it:'Vocazioni Arecibo'};
+  const norm=t=>t.trim().replace(/\s+/g,' ');
+  const orig=new Map(), attrs=new Map();
+  const ATTR=['aria-label','alt','placeholder'];
+  const nodes=()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||['SCRIPT','STYLE','TEMPLATE'].includes(p.tagName)||p.closest('#lang'))return 2;return n.nodeValue.trim()?1:2}});let n;while(n=w.nextNode())out.push(n);return out};
+  const group=document.getElementById('lang');
+  const apply=lang=>{
+    const D=T[lang]||null;
+    nodes().forEach(n=>{
+      if(!orig.has(n))orig.set(n,n.nodeValue);
+      const o=orig.get(n),k=norm(o);
+      if(D&&D[k]){const lead=o.match(/^\s*/)[0],trail=o.match(/\s*$/)[0];n.nodeValue=lead+D[k]+trail}
+      else n.nodeValue=o;
+    });
+    document.querySelectorAll(ATTR.map(a=>'['+a+']').join(',')).forEach(e=>{if(e.closest('#lang'))return;ATTR.forEach(a=>{const v=e.getAttribute(a);if(v==null)return;const key=e.dataset.i18nKey||(e.dataset.i18nKey=Math.random().toString(36).slice(2));const id=key+a;if(!attrs.has(id))attrs.set(id,v);const o=attrs.get(id);e.setAttribute(a,D&&D[norm(o)]?D[norm(o)]:o)})});
+    document.documentElement.lang=lang;
+    document.title=TITLE[lang];
+    group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false'));
+    try{localStorage.setItem('lang',lang)}catch(e){}
+    if(window.__fitKicks)window.__fitKicks();
+  };
+  group.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)apply(b.dataset.l)});
+  let saved='es';try{saved=localStorage.getItem('lang')||'es'}catch(e){}
+  if(saved!=='es'&&T[saved])apply(saved);
+}
+</script>
+<script>{const p=document.getElementById('ratio-pop'),o=document.querySelector('.ratio-open');let last;
+const close=()=>{p.hidden=true;document.body.style.overflow='';last&&last.focus()};
+o.addEventListener('click',()=>{last=o;document.body.appendChild(p);p.hidden=false;document.body.style.overflow='hidden';p.querySelector('.pop-x').focus()});
+p.addEventListener('click',e=>{if(e.target===p||e.target.closest('.pop-x'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});}</script>
+</body>
+</html>
