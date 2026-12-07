@@ -52,7 +52,8 @@ header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--
 .brand small{display:flex;align-items:center;gap:12px;margin-top:10px;color:var(--gold);font:italic clamp(16px,1.8vw,22px)/1.2 Vollkorn,serif;letter-spacing:.04em;transition:font-size .3s ease,margin .3s ease}
 .brand small i{display:block;width:clamp(22px,4vw,54px);height:1px;background:var(--gold)}
 
-.langs{grid-column:3;justify-self:end;display:flex;border:1px solid var(--gold)}
+.langs{display:flex;border:1px solid var(--gold)}
+@media(min-width:901px){.crown .top{position:static}.langs{position:absolute;right:clamp(14px,1.6vw,28px);top:50%;transform:translateY(-50%)}}
 .brand{grid-column:2}
 .crown .langs button{min-height:34px;min-width:40px;padding:0 10px;font-size:12px;letter-spacing:.08em}
 .crown .langs button{background:transparent;color:#fff}
